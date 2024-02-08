@@ -3,7 +3,7 @@
 <html>
 	<head>
 		<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
-		<title>Go Coverage Report</title>
+		<title>hoarder: Go Coverage Report</title>
 		<style>
 			body {
 				background: black;
@@ -55,26 +55,3851 @@
 			<div id="nav">
 				<select id="files">
 				
+				<option value="file0">github.com/jfk9w/hoarder/cmd/hoarder/main.go (0.0%)</option>
+				
+				<option value="file1">github.com/jfk9w/hoarder/internal/captcha/captcha.go (0.0%)</option>
+				
+				<option value="file2">github.com/jfk9w/hoarder/internal/captcha/rucaptcha.go (0.0%)</option>
+				
+				<option value="file3">github.com/jfk9w/hoarder/internal/convo/questions.go (0.0%)</option>
+				
+				<option value="file4">github.com/jfk9w/hoarder/internal/database/database.go (0.0%)</option>
+				
+				<option value="file5">github.com/jfk9w/hoarder/internal/database/logger.go (0.0%)</option>
+				
+				<option value="file6">github.com/jfk9w/hoarder/internal/etl/batch_iterator.go (0.0%)</option>
+				
+				<option value="file7">github.com/jfk9w/hoarder/internal/etl/convert.go (0.0%)</option>
+				
+				<option value="file8">github.com/jfk9w/hoarder/internal/etl/lkdr/authorizer.go (0.0%)</option>
+				
+				<option value="file9">github.com/jfk9w/hoarder/internal/etl/lkdr/bound_client.go (0.0%)</option>
+				
+				<option value="file10">github.com/jfk9w/hoarder/internal/etl/lkdr/entity.go (0.0%)</option>
+				
+				<option value="file11">github.com/jfk9w/hoarder/internal/etl/lkdr/pipeline.go (0.0%)</option>
+				
+				<option value="file12">github.com/jfk9w/hoarder/internal/etl/lkdr/token_storage.go (0.0%)</option>
+				
+				<option value="file13">github.com/jfk9w/hoarder/internal/etl/lkdr/update.go (0.0%)</option>
+				
+				<option value="file14">github.com/jfk9w/hoarder/internal/etl/logger.go (0.0%)</option>
+				
+				<option value="file15">github.com/jfk9w/hoarder/internal/etl/registry.go (0.0%)</option>
+				
+				<option value="file16">github.com/jfk9w/hoarder/internal/etl/request_input.go (0.0%)</option>
+				
+				<option value="file17">github.com/jfk9w/hoarder/internal/etl/tinkoff/authorizer.go (0.0%)</option>
+				
+				<option value="file18">github.com/jfk9w/hoarder/internal/etl/tinkoff/entity.go (0.0%)</option>
+				
+				<option value="file19">github.com/jfk9w/hoarder/internal/etl/tinkoff/pipeline.go (0.0%)</option>
+				
+				<option value="file20">github.com/jfk9w/hoarder/internal/etl/tinkoff/session_storage.go (0.0%)</option>
+				
+				<option value="file21">github.com/jfk9w/hoarder/internal/etl/tinkoff/update.go (0.0%)</option>
+				
+				<option value="file22">github.com/jfk9w/hoarder/internal/etl/util.go (0.0%)</option>
+				
+				<option value="file23">github.com/jfk9w/hoarder/internal/iface/schedule/schedule.go (0.0%)</option>
+				
+				<option value="file24">github.com/jfk9w/hoarder/internal/iface/stdin/stdin.go (0.0%)</option>
+				
+				<option value="file25">github.com/jfk9w/hoarder/internal/iface/xmpp/xmpp.go (0.0%)</option>
+				
+				<option value="file26">github.com/jfk9w/hoarder/internal/log/log.go (0.0%)</option>
+				
+				<option value="file27">github.com/jfk9w/hoarder/internal/util/executors/parallel.go (0.0%)</option>
+				
+				<option value="file28">github.com/jfk9w/hoarder/internal/util/log.go (0.0%)</option>
+				
+				<option value="file29">github.com/jfk9w/hoarder/internal/util/multi_mutex.go (0.0%)</option>
+				
+				<option value="file30">github.com/jfk9w/hoarder/internal/util/stack.go (0.0%)</option>
+				
 				</select>
 			</div>
 			<div id="legend">
 				<span>not tracked</span>
 			
-				<span class="cov0">no coverage</span>
-				<span class="cov1">low coverage</span>
-				<span class="cov2">*</span>
-				<span class="cov3">*</span>
-				<span class="cov4">*</span>
-				<span class="cov5">*</span>
-				<span class="cov6">*</span>
-				<span class="cov7">*</span>
-				<span class="cov8">*</span>
-				<span class="cov9">*</span>
-				<span class="cov10">high coverage</span>
+				<span class="cov0">not covered</span>
+				<span class="cov8">covered</span>
 			
 			</div>
 		</div>
 		<div id="content">
+		
+		<pre class="file" id="file0" style="display: none">package main
+
+import (
+        "context"
+        "log/slog"
+        "os"
+        "syscall"
+
+        "github.com/AlekSi/pointer"
+        "github.com/jfk9w-go/based"
+        "github.com/jfk9w-go/confi"
+
+        "github.com/jfk9w/hoarder/internal/captcha"
+        "github.com/jfk9w/hoarder/internal/etl"
+        "github.com/jfk9w/hoarder/internal/etl/lkdr"
+        "github.com/jfk9w/hoarder/internal/etl/tinkoff"
+        "github.com/jfk9w/hoarder/internal/iface/schedule"
+        "github.com/jfk9w/hoarder/internal/iface/stdin"
+        "github.com/jfk9w/hoarder/internal/iface/xmpp"
+        "github.com/jfk9w/hoarder/internal/log"
+)
+
+type Config struct {
+        Schema string `yaml:"$schema,omitempty" default:"https://raw.githubusercontent.com/jfk9w/hoarder/master/config/schema.yaml"`
+
+        Dump *struct {
+                Schema bool `yaml:"schema,omitempty" doc:"Вывод схемы конфигурации в YAML."`
+                Values bool `yaml:"values,omitempty" doc:"Вывод значений конфигурации по умолчанию в JSON."`
+        } `yaml:"dump,omitempty" doc:"Вывод параметров конфигурации в стандартный поток вывода.\n\nПредназначены для использования как CLI-параметры."`
+
+        Log log.Config `yaml:"log,omitempty" doc:"Настройки логирования для библиотеки slog."`
+
+        XMPP     *xmpp.Config     `yaml:"xmpp,omitempty" doc:"Настройки XMPP-интерфейса."`
+        Schedule *schedule.Config `yaml:"schedule,omitempty" doc:"Настройки фоновой синхронизации."`
+        Stdin    bool             `yaml:"stdin,omitempty" doc:"Включение интерактивной командной строки."`
+
+        LKDR    *lkdr.Config    `yaml:"lkdr,omitempty" doc:"Настройка пайплана для сервиса ФНС \"Мои чеки онлайн\"."`
+        Tinkoff *tinkoff.Config `yaml:"tinkoff,omitempty" doc:"Настройка пайплайна для онлайн-банка \"Тинькофф\"."`
+
+        Captcha captcha.Config `yaml:"captcha,omitempty" doc:"Настройки для решения капчи."`
+}
+
+func main() <span class="cov0" title="0">{
+        ctx, cancel := context.WithCancel(context.Background())
+        defer cancel()
+
+        cfg, schema, err := confi.Get[Config](ctx, "hoarder")
+        if err != nil </span><span class="cov0" title="0">{
+                panic(err)</span>
+        }
+
+        <span class="cov0" title="0">if pointer.Get(cfg.Dump).Schema </span><span class="cov0" title="0">{
+                dump(schema, confi.YAML)
+                return
+        }</span>
+
+        <span class="cov0" title="0">if pointer.Get(cfg.Dump).Values </span><span class="cov0" title="0">{
+                cfg.Dump = nil
+                dump(cfg, confi.JSON)
+                return
+        }</span>
+
+        <span class="cov0" title="0">log := log.Get(cfg.Log)
+        clock := based.StandardClock
+
+        captchaSolver, err := captcha.NewTokenProvider(cfg.Captcha, clock)
+        if err != nil </span><span class="cov0" title="0">{
+                panic(err)</span>
+        }
+
+        <span class="cov0" title="0">registry := new(etl.Registry)
+
+        if cfg := cfg.LKDR; cfg != nil </span><span class="cov0" title="0">{
+                builder := lkdr.Builder{
+                        Config:        *cfg,
+                        Clock:         clock,
+                        CaptchaSolver: captchaSolver,
+                }
+
+                pipeline := must(builder.Build())
+                registry.Register("lkdr", pipeline)
+        }</span>
+
+        <span class="cov0" title="0">if cfg := cfg.Tinkoff; cfg != nil </span><span class="cov0" title="0">{
+                builder := tinkoff.Builder{
+                        Config: *cfg,
+                        Clock:  clock,
+                }
+
+                pipeline := must(builder.Build())
+                registry.Register("tinkoff", pipeline)
+        }</span>
+
+        <span class="cov0" title="0">if cfg := cfg.XMPP; cfg != nil </span><span class="cov0" title="0">{
+                builder := xmpp.Builder{
+                        Config:    *cfg,
+                        Pipelines: registry,
+                        Log:       log.With(slog.String("interface", "xmpp")),
+                }
+
+                defer must(builder.Run(ctx)).Stop()
+        }</span>
+
+        <span class="cov0" title="0">if cfg := cfg.Schedule; cfg != nil </span><span class="cov0" title="0">{
+                builder := schedule.Builder{
+                        Config:    *cfg,
+                        Pipelines: registry,
+                        Log:       log.With(slog.String("interface", "schedule")),
+                }
+
+                handler, err := builder.Run(ctx)
+                if err != nil </span><span class="cov0" title="0">{
+                        panic(err)</span>
+                }
+
+                <span class="cov0" title="0">defer handler.Stop()</span>
+        }
+
+        <span class="cov0" title="0">if cfg.Stdin </span><span class="cov0" title="0">{
+                builder := stdin.Builder{
+                        Pipelines: registry,
+                        Log:       log.With(slog.String("interface", "stdin")),
+                }
+
+                defer must(builder.Run(ctx))
+        }</span>
+
+        <span class="cov0" title="0">if err := based.AwaitSignal(ctx, syscall.SIGINT, syscall.SIGTERM); err != nil </span><span class="cov0" title="0">{
+                panic(err)</span>
+        }
+}
+
+func must[R any](result R, err error) R <span class="cov0" title="0">{
+        if err != nil </span><span class="cov0" title="0">{
+                panic(err)</span>
+        }
+
+        <span class="cov0" title="0">return result</span>
+}
+
+func dump(value any, codec confi.Codec) <span class="cov0" title="0">{
+        if err := codec.Marshal(value, os.Stdout); err != nil </span><span class="cov0" title="0">{
+                panic(err)</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file1" style="display: none">package captcha
+
+import (
+        "context"
+
+        "github.com/jfk9w-go/based"
+        "github.com/jfk9w-go/rucaptcha-api"
+        "github.com/pkg/errors"
+)
+
+type Config struct {
+        RucaptchaKey string `yaml:"rucaptchaKey,omitempty" doc:"API-ключ для сервиса rucaptcha.com."`
+}
+
+type TokenProvider interface {
+        GetCaptchaToken(ctx context.Context, userAgent, siteKey, pageURL string) (string, error)
+}
+
+func NewTokenProvider(cfg Config, clock based.Clock) (TokenProvider, error) <span class="cov0" title="0">{
+        if key := cfg.RucaptchaKey; key != "" </span><span class="cov0" title="0">{
+                client, err := rucaptcha.ClientBuilder{
+                        Config: rucaptcha.Config{
+                                Key: key,
+                        },
+                        Clock: clock,
+                }.Build()
+
+                if err != nil </span><span class="cov0" title="0">{
+                        return nil, errors.Wrap(err, "create rucaptcha client")
+                }</span>
+
+                <span class="cov0" title="0">return &amp;rucaptchaTokenProvider{client: client}, nil</span>
+        }
+
+        <span class="cov0" title="0">return nil, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file2" style="display: none">package captcha
+
+import (
+        "context"
+
+        "github.com/jfk9w-go/rucaptcha-api"
+)
+
+type rucaptchaClient interface {
+        Solve(ctx context.Context, in rucaptcha.SolveIn) (*rucaptcha.SolveOut, error)
+}
+
+type rucaptchaTokenProvider struct {
+        client rucaptchaClient
+}
+
+func (p *rucaptchaTokenProvider) GetCaptchaToken(ctx context.Context, userAgent, siteKey, pageURL string) (string, error) <span class="cov0" title="0">{
+        solved, err := p.client.Solve(ctx, &amp;rucaptcha.YandexSmartCaptchaIn{
+                UserAgent: userAgent,
+                SiteKey:   siteKey,
+                PageURL:   pageURL,
+        })
+
+        if err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+
+        <span class="cov0" title="0">return solved.Answer, nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file3" style="display: none">package convo
+
+import (
+        "context"
+
+        "github.com/jfk9w-go/based"
+        "github.com/pkg/errors"
+)
+
+var (
+        ErrDuplicateQuestion = errors.New("duplicate question")
+        ErrNoQuestions       = errors.New("no questions")
+)
+
+type (
+        AskFunc[K comparable] func(ctx context.Context, key K) error
+
+        Asker[K comparable, V any] interface {
+                Ask(ctx context.Context, key K, fn AskFunc[K]) (V, error)
+        }
+
+        Answerer[K comparable, V any] interface {
+                Answer(ctx context.Context, key K, answer V) error
+        }
+
+        Questions[K comparable, V any] interface {
+                Asker[K, V]
+                Answerer[K, V]
+        }
+)
+
+type questions[K comparable, V any] struct {
+        questions map[K]chan V
+        mu        based.RWMutex
+}
+
+func NewQuestions[K comparable, V any]() Questions[K, V] <span class="cov0" title="0">{
+        return &amp;questions[K, V]{
+                questions: make(map[K]chan V),
+        }
+}</span>
+
+func (qs *questions[K, V]) createQuestion(ctx context.Context, key K, fn AskFunc[K]) (chan V, error) <span class="cov0" title="0">{
+        ctx, cancel := qs.mu.Lock(ctx)
+        defer cancel()
+        if ctx.Err() != nil </span><span class="cov0" title="0">{
+                return nil, ctx.Err()
+        }</span>
+
+        <span class="cov0" title="0">if _, ok := qs.questions[key]; ok </span><span class="cov0" title="0">{
+                return nil, ErrDuplicateQuestion
+        }</span>
+
+        <span class="cov0" title="0">if err := fn(ctx, key); err != nil </span><span class="cov0" title="0">{
+                return nil, errors.Wrap(err, "ask")
+        }</span>
+
+        <span class="cov0" title="0">question := make(chan V)
+        qs.questions[key] = question
+
+        return question, nil</span>
+}
+
+func (qs *questions[K, V]) getQuestion(ctx context.Context, key K) (chan V, error) <span class="cov0" title="0">{
+        ctx, cancel := qs.mu.Lock(ctx)
+        defer cancel()
+        if ctx.Err() != nil </span><span class="cov0" title="0">{
+                return nil, ctx.Err()
+        }</span>
+
+        <span class="cov0" title="0">question, ok := qs.questions[key]
+        if !ok </span><span class="cov0" title="0">{
+                return nil, ErrNoQuestions
+        }</span>
+
+        <span class="cov0" title="0">return question, nil</span>
+}
+
+func (qs *questions[K, V]) deleteQuestion(key K) <span class="cov0" title="0">{
+        _, cancel := qs.mu.Lock(context.Background())
+        defer cancel()
+        delete(qs.questions, key)
+}</span>
+
+func (qs *questions[K, V]) Ask(ctx context.Context, key K, fn AskFunc[K]) (answer V, err error) <span class="cov0" title="0">{
+        question, err := qs.createQuestion(ctx, key, fn)
+        if err != nil </span><span class="cov0" title="0">{
+                err = errors.Wrap(err, "create question")
+                return
+        }</span>
+
+        <span class="cov0" title="0">defer qs.deleteQuestion(key)
+
+        select </span>{
+        case answer := &lt;-question:<span class="cov0" title="0">
+                return answer, nil</span>
+        case &lt;-ctx.Done():<span class="cov0" title="0">
+                err = ctx.Err()
+                return</span>
+        }
+}
+
+func (qs *questions[K, V]) Answer(ctx context.Context, key K, answer V) error <span class="cov0" title="0">{
+        question, err := qs.getQuestion(ctx, key)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov0" title="0">defer close(question)
+
+        select </span>{
+        case question &lt;- answer:<span class="cov0" title="0">
+                return nil</span>
+        case &lt;-ctx.Done():<span class="cov0" title="0">
+                return ctx.Err()</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file4" style="display: none">package database
+
+import (
+        "sort"
+
+        "github.com/jfk9w-go/based"
+        "github.com/pkg/errors"
+        "gorm.io/driver/mysql"
+        "gorm.io/driver/postgres"
+        "gorm.io/driver/sqlite"
+        "gorm.io/gorm"
+)
+
+var drivers = map[Driver]func(string) gorm.Dialector{
+        "postgres": postgres.Open,
+        "mysql":    mysql.Open,
+        "sqlite":   sqlite.Open,
+}
+
+type Driver string
+
+func (Driver) SchemaEnum() any <span class="cov0" title="0">{
+        var names []string
+        for name := range drivers </span><span class="cov0" title="0">{
+                names = append(names, string(name))
+        }</span>
+
+        <span class="cov0" title="0">sort.Strings(names)
+        return names</span>
+}
+
+type Config struct {
+        Driver Driver `yaml:"driver"`
+        DSN    string `yaml:"dsn" examples:"\"file::memory:?cache=shared\", \"host=localhost port=5432 user=postgres password=postgres dbname=postgres search_path=public\""`
+}
+
+func Open(clock based.Clock, cfg Config) (*gorm.DB, error) <span class="cov0" title="0">{
+        driver, ok := drivers[cfg.Driver]
+        if !ok </span><span class="cov0" title="0">{
+                return nil, errors.Errorf("unsupported driver: %s", cfg.Driver)
+        }</span>
+
+        <span class="cov0" title="0">return gorm.Open(driver(cfg.DSN), &amp;gorm.Config{
+                NowFunc:              clock.Now,
+                Logger:               noopLogger{},
+                FullSaveAssociations: true,
+        })</span>
+}
+</pre>
+		
+		<pre class="file" id="file5" style="display: none">package database
+
+import (
+        "context"
+        "time"
+
+        "gorm.io/gorm/logger"
+)
+
+type noopLogger struct{}
+
+func (noopLogger) LogMode(logger.LogLevel) logger.Interface <span class="cov0" title="0">{
+        return noopLogger{}
+}</span>
+
+func (noopLogger) Info(context.Context, string, ...interface{}) {<span class="cov0" title="0">}</span>
+
+func (noopLogger) Warn(context.Context, string, ...interface{}) {<span class="cov0" title="0">}</span>
+
+func (noopLogger) Error(context.Context, string, ...interface{}) {<span class="cov0" title="0">}</span>
+
+func (noopLogger) Trace(ctx context.Context, begin time.Time, fc func() (sql string, rowsAffected int64), err error) {<span class="cov0" title="0">
+
+}</span>
+</pre>
+		
+		<pre class="file" id="file6" style="display: none">package etl
+
+import (
+        "log/slog"
+
+        "github.com/pkg/errors"
+        "go.uber.org/multierr"
+)
+
+type BatchIterator[V any] struct {
+        BatchSize int
+        Log       *Logger
+        Key       string
+        Value     V
+}
+
+func (it *BatchIterator[V]) Run(fn func(log *Logger, value V, batchSize int) (*V, error)) (errs error) <span class="cov0" title="0">{
+        value := it.Value
+        for </span><span class="cov0" title="0">{
+                log := it.Log.With(slog.Any(it.Key, value))
+                nextValue, err := fn(log, value, it.BatchSize)
+                if err != nil </span><span class="cov0" title="0">{
+                        for _, err := range multierr.Errors(err) </span><span class="cov0" title="0">{
+                                _ = multierr.AppendInto(&amp;errs, errors.Wrapf(err, "%s %v", it.Key, value))
+                        }</span>
+
+                        <span class="cov0" title="0">return</span>
+                }
+
+                <span class="cov0" title="0">if nextValue == nil </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">value = *nextValue</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file7" style="display: none">package etl
+
+import (
+        "encoding/json"
+        "strings"
+)
+
+func ToViaJSON[T any](source any) (target T, err error) <span class="cov0" title="0">{
+        data, err := json.Marshal(source)
+        if err != nil </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">var value any
+        if err = json.Unmarshal(data, &amp;value); err != nil </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">value = trim(value)
+        index(value)
+
+        data, err = json.Marshal(value)
+        if err != nil </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">err = json.Unmarshal(data, &amp;target)
+        return</span>
+}
+
+func trim(source any) any <span class="cov0" title="0">{
+        switch source := source.(type) </span>{
+        case map[string]any:<span class="cov0" title="0">
+                target := make(map[string]any, len(source))
+                for key, value := range source </span><span class="cov0" title="0">{
+                        value := trim(value)
+                        if value == nil </span><span class="cov0" title="0">{
+                                continue</span>
+                        }
+
+                        <span class="cov0" title="0">target[key] = value</span>
+                }
+
+                <span class="cov0" title="0">return target</span>
+
+        case []any:<span class="cov0" title="0">
+                target := make([]any, len(source))
+                for i, value := range source </span><span class="cov0" title="0">{
+                        target[i] = trim(value)
+                }</span>
+
+                <span class="cov0" title="0">return target</span>
+
+        case string:<span class="cov0" title="0">
+                target := strings.Trim(source, " ")
+                if target == "" </span><span class="cov0" title="0">{
+                        return nil
+                }</span>
+
+                <span class="cov0" title="0">return target</span>
+
+        default:<span class="cov0" title="0">
+                return source</span>
+        }
+}
+
+func index(source any) <span class="cov0" title="0">{
+        switch source := source.(type) </span>{
+        case []any:<span class="cov0" title="0">
+                for i, value := range source </span><span class="cov0" title="0">{
+                        index(value)
+                        if values, ok := value.(map[string]any); ok </span><span class="cov0" title="0">{
+                                values["dbIdx"] = i + 1
+                        }</span>
+                }
+
+        case map[string]any:<span class="cov0" title="0">
+                for _, value := range source </span><span class="cov0" title="0">{
+                        index(value)
+                }</span>
+        }
+}
+</pre>
+		
+		<pre class="file" id="file8" style="display: none">package lkdr
+
+import (
+        "context"
+        "fmt"
+
+        "github.com/jfk9w/hoarder/internal/captcha"
+        "github.com/jfk9w/hoarder/internal/etl"
+)
+
+type authorizer struct {
+        captchaSolver  captcha.TokenProvider
+        requestInputFn etl.RequestInputFunc
+}
+
+func (a *authorizer) GetCaptchaToken(ctx context.Context, userAgent, siteKey, pageURL string) (string, error) <span class="cov0" title="0">{
+        return a.captchaSolver.GetCaptchaToken(ctx, userAgent, siteKey, pageURL)
+}</span>
+
+func (a *authorizer) GetConfirmationCode(ctx context.Context, phone string) (string, error) <span class="cov0" title="0">{
+        return a.requestInputFn(ctx, fmt.Sprintf(`Код подтверждения для сервиса "Мои чеки онлайн" • %s:`, phone))
+}</span>
+</pre>
+		
+		<pre class="file" id="file9" style="display: none">package lkdr
+
+import (
+        "context"
+        "time"
+
+        "github.com/jfk9w-go/lkdr-api"
+)
+
+type boundClient struct {
+        client  Client
+        timeout time.Duration
+}
+
+func (c *boundClient) Receipt(ctx context.Context, in *lkdr.ReceiptIn) (*lkdr.ReceiptOut, error) <span class="cov0" title="0">{
+        ctx, cancel := context.WithTimeout(ctx, c.timeout)
+        defer cancel()
+        return c.client.Receipt(ctx, in)
+}</span>
+
+func (c *boundClient) FiscalData(ctx context.Context, in *lkdr.FiscalDataIn) (*lkdr.FiscalDataOut, error) <span class="cov0" title="0">{
+        ctx, cancel := context.WithTimeout(ctx, c.timeout)
+        defer cancel()
+        return c.client.FiscalData(ctx, in)
+}</span>
+</pre>
+		
+		<pre class="file" id="file10" style="display: none">package lkdr
+
+import (
+        "database/sql/driver"
+        "time"
+
+        "github.com/jfk9w-go/lkdr-api"
+        "github.com/pkg/errors"
+)
+
+type DateTime struct {
+        lkdr.DateTime
+}
+
+func (dt DateTime) GormDataType() string <span class="cov0" title="0">{
+        return "time"
+}</span>
+
+func (dt DateTime) Value() (driver.Value, error) <span class="cov0" title="0">{
+        return dt.Time(), nil
+}</span>
+
+func (dt *DateTime) Scan(value any) error <span class="cov0" title="0">{
+        if value, ok := value.(time.Time); ok </span><span class="cov0" title="0">{
+                dt.DateTime = lkdr.DateTime(value)
+                return nil
+        }</span>
+
+        <span class="cov0" title="0">return errors.Errorf("expected time.Time, got %T", value)</span>
+}
+
+type DateTimeTZ struct {
+        lkdr.DateTimeTZ
+}
+
+func (dt DateTimeTZ) GormDataType() string <span class="cov0" title="0">{
+        return "time"
+}</span>
+
+func (dt DateTimeTZ) Value() (driver.Value, error) <span class="cov0" title="0">{
+        return dt.Time(), nil
+}</span>
+
+func (dt *DateTimeTZ) Scan(value any) error <span class="cov0" title="0">{
+        if value, ok := value.(time.Time); ok </span><span class="cov0" title="0">{
+                dt.DateTimeTZ = lkdr.DateTimeTZ(value)
+                return nil
+        }</span>
+
+        <span class="cov0" title="0">return errors.Errorf("expected time.Time, got %T", value)</span>
+}
+
+type User struct {
+        Phone string `gorm:"primaryKey"`
+        Name  string `gorm:"index"`
+}
+
+type Device struct {
+        UserPhone string `gorm:"primaryKey"`
+        User      User   `gorm:"constraint:OnDelete:CASCADE"`
+
+        Id string
+}
+
+type Tokens struct {
+        UserPhone string `json:"-" gorm:"primaryKey"`
+        User      User   `json:"-" gorm:"constraint:OnDelete:CASCADE"`
+
+        RefreshToken          string      `json:"refreshToken"`
+        RefreshTokenExpiresIn *DateTimeTZ `json:"refreshTokenExpiresIn,omitempty"`
+        Token                 string      `json:"token"`
+        TokenExpireIn         DateTimeTZ  `json:"tokenExpireIn"`
+}
+
+type Brand struct {
+        Description string  `json:"description"`
+        Id          int64   `json:"id" gorm:"primaryKey;autoIncrement:false"`
+        Image       *string `json:"image"`
+        Name        string  `json:"name"`
+}
+
+type Receipt struct {
+        UserPhone string `json:"-" gorm:"index"`
+        User      User   `json:"-" gorm:"constraint:OnDelete:CASCADE"`
+
+        BrandId *int64 `json:"brandId" gorm:"index"`
+        Brand   *Brand `json:"-" gorm:"constraint:OnDelete:CASCADE"`
+
+        Buyer                string   `json:"buyer"`
+        BuyerType            string   `json:"buyerType"`
+        CreatedDate          DateTime `json:"createdDate" gorm:"index"`
+        FiscalDocumentNumber string   `json:"fiscalDocumentNumber"`
+        FiscalDriveNumber    string   `json:"fiscalDriveNumber"`
+        Key                  string   `json:"key" gorm:"primaryKey"`
+        KktOwner             string   `json:"kktOwner"`
+        KktOwnerInn          string   `json:"kktOwnerInn"`
+        ReceiveDate          DateTime `json:"receiveDate" gorm:"index"`
+        TotalSum             string   `json:"totalSum"`
+}
+
+type FiscalDataItem struct {
+        ReceiptKey string `json:"-" gorm:"primaryKey"`
+        DbIdx      int    `json:"dbIdx" gorm:"primaryKey"`
+
+        Name        string  `json:"name"`
+        Nds         int     `json:"nds"`
+        PaymentType int     `json:"paymentType"`
+        Price       float64 `json:"price"`
+        ProductType int     `json:"productType"`
+        ProviderInn *string `json:"providerInn"`
+        Quantity    float64 `json:"quantity"`
+        Sum         float64 `json:"sum"`
+}
+
+type FiscalData struct {
+        ReceiptKey string  `json:"-" gorm:"primaryKey"`
+        Receipt    Receipt `json:"-" gorm:"constraint:OnDelete:CASCADE"`
+
+        BuyerAddress            string           `json:"buyerAddress"`
+        CashTotalSum            float64          `json:"cashTotalSum"`
+        CreditSum               float64          `json:"creditSum"`
+        DateTime                DateTime         `json:"dateTime"`
+        EcashTotalSum           float64          `json:"ecashTotalSum"`
+        FiscalDocumentFormatVer string           `json:"fiscalDocumentFormatVer"`
+        FiscalDocumentNumber    int64            `json:"fiscalDocumentNumber"`
+        FiscalDriveNumber       string           `json:"fiscalDriveNumber"`
+        FiscalSign              string           `json:"fiscalSign"`
+        InternetSign            *int             `json:"internetSign"`
+        Items                   []FiscalDataItem `json:"items" gorm:"constraint:OnDelete:CASCADE;foreignKey:ReceiptKey"`
+        KktRegId                string           `json:"kktRegId"`
+        MachineNumber           *string          `json:"machineNumber"`
+        Nds10                   *float64         `json:"nds10"`
+        Nds18                   *float64         `json:"nds18"`
+        OperationType           int              `json:"operationType"`
+        Operator                *string          `json:"operator"`
+        PrepaidSum              float64          `json:"prepaidSum"`
+        ProvisionSum            float64          `json:"provisionSum"`
+        RequestNumber           int64            `json:"requestNumber"`
+        RetailPlace             string           `json:"retailPlace"`
+        RetailPlaceAddress      *string          `json:"retailPlaceAddress"`
+        ShiftNumber             int64            `json:"shiftNumber"`
+        TaxationType            int              `json:"taxationType"`
+        TotalSum                float64          `json:"totalSum"`
+        User                    *string          `json:"user"`
+        UserInn                 string           `json:"userInn"`
+}
+</pre>
+		
+		<pre class="file" id="file11" style="display: none">package lkdr
+
+import (
+        "context"
+        "hash/fnv"
+        "log/slog"
+        "math/rand"
+
+        "github.com/jfk9w/hoarder/internal/util/executors"
+
+        "github.com/jfk9w-go/based"
+        "github.com/jfk9w-go/lkdr-api"
+        "github.com/pkg/errors"
+        "go.uber.org/multierr"
+        "gorm.io/gorm"
+
+        "github.com/jfk9w/hoarder/internal/captcha"
+        "github.com/jfk9w/hoarder/internal/database"
+        "github.com/jfk9w/hoarder/internal/etl"
+)
+
+type Builder struct {
+        Config Config      `validate:"required"`
+        Clock  based.Clock `validate:"required"`
+
+        CaptchaSolver captcha.TokenProvider
+}
+
+func (b Builder) Build() (*pipeline, error) <span class="cov0" title="0">{
+        if err := based.Validate.Struct(b); err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">db := based.Lazy[*gorm.DB](
+                func(ctx context.Context) (*gorm.DB, error) </span><span class="cov0" title="0">{
+                        db, err := database.Open(b.Clock, b.Config.DB)
+                        if err != nil </span><span class="cov0" title="0">{
+                                return nil, errors.Wrap(err, "open db connection")
+                        }</span>
+
+                        <span class="cov0" title="0">if err := db.WithContext(ctx).AutoMigrate(
+                                new(User),
+                                new(Tokens),
+                                new(Brand),
+                                new(Receipt),
+                                new(FiscalData),
+                                new(FiscalDataItem),
+                        ); err != nil </span><span class="cov0" title="0">{
+                                return nil, errors.Wrap(err, "migrate db tables")
+                        }</span>
+
+                        <span class="cov0" title="0">return db, nil</span>
+                },
+        )
+
+        <span class="cov0" title="0">tokenStorage := &amp;tokenStorage{db: db}
+        clients := make(map[string]map[string]based.Ref[Client])
+        for username, credentials := range b.Config.Users </span><span class="cov0" title="0">{
+                clients[username] = make(map[string]based.Ref[Client])
+                clients := clients[username]
+                for _, credential := range credentials </span><span class="cov0" title="0">{
+                        clients[credential.Phone] = based.Lazy[Client](
+                                func(ctx context.Context) (Client, error) </span><span class="cov0" title="0">{
+                                        deviceID := credential.DeviceID
+                                        if deviceID == "" </span><span class="cov0" title="0">{
+                                                var err error
+                                                deviceID, err = generateDeviceID(credential.UserAgent, credential.Phone)
+                                                if err != nil </span><span class="cov0" title="0">{
+                                                        return nil, errors.Wrap(err, "generate device ID")
+                                                }</span>
+                                        }
+
+                                        <span class="cov0" title="0">client, err := lkdr.ClientBuilder{
+                                                Phone:        credential.Phone,
+                                                Clock:        b.Clock,
+                                                DeviceID:     deviceID,
+                                                UserAgent:    credential.UserAgent,
+                                                TokenStorage: tokenStorage,
+                                        }.Build(ctx)
+                                        if err != nil </span><span class="cov0" title="0">{
+                                                return nil, errors.Wrap(err, "create client")
+                                        }</span>
+
+                                        <span class="cov0" title="0">return &amp;boundClient{
+                                                client:  client,
+                                                timeout: b.Config.Timeout,
+                                        }, nil</span>
+                                },
+                        )
+                }
+        }
+
+        <span class="cov0" title="0">return &amp;pipeline{
+                clients:       clients,
+                captchaSolver: b.CaptchaSolver,
+                db:            db,
+                batchSize:     b.Config.BatchSize,
+        }, nil</span>
+}
+
+type pipeline struct {
+        clients       map[string]map[string]based.Ref[Client]
+        captchaSolver captcha.TokenProvider
+        db            based.Ref[*gorm.DB]
+        batchSize     int
+}
+
+func (p *pipeline) Run(ctx context.Context, log *etl.Logger, username string) (errs error) <span class="cov0" title="0">{
+        clients, ok := p.clients[username]
+        if !ok </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+
+        <span class="cov0" title="0">db, err := p.db(ctx)
+        if log.Error(&amp;errs, err, "failed to get db handle") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">db = db.WithContext(ctx)
+
+        if requestInputFn := etl.GetRequestInputFunc(ctx); p.captchaSolver != nil &amp;&amp; requestInputFn != nil </span><span class="cov0" title="0">{
+                ctx = lkdr.WithAuthorizer(ctx, &amp;authorizer{
+                        captchaSolver:  p.captchaSolver,
+                        requestInputFn: requestInputFn,
+                })
+        }</span>
+
+        <span class="cov0" title="0">executor := executors.Parallel(log, "phone")
+        for phone, client := range clients </span><span class="cov0" title="0">{
+                executor.Run(phone, func(log *etl.Logger) (errs error) </span><span class="cov0" title="0">{
+                        if err := db.Clauses(etl.Upsert("phone")).
+                                Create(&amp;User{Name: username, Phone: phone}).
+                                Error; log.Error(&amp;errs, err, "failed to create user in db") </span><span class="cov0" title="0">{
+                                return
+                        }</span>
+
+                        <span class="cov0" title="0">client, err := client(ctx)
+                        if log.Error(&amp;errs, err, "failed to get client for api") </span><span class="cov0" title="0">{
+                                return
+                        }</span>
+
+                        <span class="cov0" title="0">for _, update := range []update{
+                                &amp;receipts{phone: phone, batchSize: p.batchSize},
+                                &amp;fiscalData{phone: phone, batchSize: p.batchSize},
+                        } </span><span class="cov0" title="0">{
+                                entity := update.entity()
+                                log := log.With(slog.String("entity", entity))
+                                log.Debug("update started")
+                                if err := update.run(ctx, log, client, db); err != nil </span><span class="cov0" title="0">{
+                                        for _, err := range multierr.Errors(err) </span><span class="cov0" title="0">{
+                                                _ = multierr.AppendInto(&amp;errs, errors.Wrap(err, entity))
+                                        }</span>
+
+                                        <span class="cov0" title="0">log.Warn("update failed")
+                                        return</span>
+                                }
+
+                                <span class="cov0" title="0">log.Debug("update completed")</span>
+                        }
+
+                        <span class="cov0" title="0">return</span>
+                })
+        }
+
+        <span class="cov0" title="0">return executor.Wait()</span>
+}
+
+func generateDeviceID(userAgent, phone string) (string, error) <span class="cov0" title="0">{
+        hash := fnv.New64()
+        if _, err := hash.Write([]byte(userAgent)); err != nil </span><span class="cov0" title="0">{
+                return "", errors.Wrap(err, "hash user agent")
+        }</span>
+
+        <span class="cov0" title="0">if _, err := hash.Write([]byte(phone)); err != nil </span><span class="cov0" title="0">{
+                return "", errors.Wrap(err, "hash phone")
+        }</span>
+
+        <span class="cov0" title="0">source := rand.NewSource(int64(hash.Sum64()))
+
+        const symbols = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789"
+        var deviceID []byte
+        for i := 0; i &lt; 21; i++ </span><span class="cov0" title="0">{
+                deviceID = append(deviceID, symbols[source.Int63()%int64(len(symbols))])
+        }</span>
+
+        <span class="cov0" title="0">return string(deviceID), nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file12" style="display: none">package lkdr
+
+import (
+        "context"
+
+        "github.com/jfk9w-go/based"
+        "github.com/jfk9w-go/lkdr-api"
+        "github.com/pkg/errors"
+        "gorm.io/gorm"
+
+        "github.com/jfk9w/hoarder/internal/etl"
+)
+
+type tokenStorage struct {
+        db based.Ref[*gorm.DB]
+}
+
+func (s *tokenStorage) LoadTokens(ctx context.Context, phone string) (*lkdr.Tokens, error) <span class="cov0" title="0">{
+        db, err := s.db(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, errors.Wrap(err, "get db handle")
+        }</span>
+
+        <span class="cov0" title="0">db = db.WithContext(ctx)
+
+        var entity Tokens
+        if err := db.First(&amp;entity, phone).Error; err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, gorm.ErrRecordNotFound) </span><span class="cov0" title="0">{
+                        return nil, nil
+                }</span>
+
+                <span class="cov0" title="0">return nil, errors.Wrap(err, "get tokens record from db")</span>
+        }
+
+        <span class="cov0" title="0">return etl.ToViaJSON[*lkdr.Tokens](entity)</span>
+}
+
+func (s *tokenStorage) UpdateTokens(ctx context.Context, phone string, tokens *lkdr.Tokens) error <span class="cov0" title="0">{
+        db, err := s.db(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                return errors.Wrap(err, "get db handle")
+        }</span>
+
+        <span class="cov0" title="0">db = db.WithContext(ctx)
+
+        if tokens == nil </span><span class="cov0" title="0">{
+                return errors.Wrap(db.Delete(new(Tokens), phone).Error, "delete tokens from db")
+        }</span>
+
+        <span class="cov0" title="0">entity, err := etl.ToViaJSON[*Tokens](tokens)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov0" title="0">entity.UserPhone = phone
+
+        if err := db.Clauses(etl.Upsert("user_phone")).Create(entity).Error; err != nil </span><span class="cov0" title="0">{
+                return errors.Wrap(err, "upsert token record")
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file13" style="display: none">package lkdr
+
+import (
+        "context"
+        "database/sql"
+        "strings"
+
+        "github.com/AlekSi/pointer"
+        "github.com/jfk9w-go/lkdr-api"
+        "gorm.io/gorm"
+
+        "github.com/jfk9w/hoarder/internal/etl"
+        "github.com/jfk9w/hoarder/internal/util"
+)
+
+type update interface {
+        entity() string
+        run(ctx context.Context, log *etl.Logger, client Client, db *gorm.DB) error
+}
+
+type receipts struct {
+        phone     string
+        batchSize int
+}
+
+func (u *receipts) entity() string <span class="cov0" title="0">{
+        return "receipts"
+}</span>
+
+func (u *receipts) run(ctx context.Context, log *etl.Logger, client Client, db *gorm.DB) (errs error) <span class="cov0" title="0">{
+        var from sql.NullTime
+        if err := db.Model(new(Receipt)).
+                Select("receive_date").
+                Where("user_phone = ?", u.phone).
+                Order("receive_date desc").
+                Limit(1).
+                Scan(&amp;from).
+                Error; log.Error(&amp;errs, err, "failed to select latest date") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">var dateFrom *lkdr.Date
+        if from.Valid </span><span class="cov0" title="0">{
+                dateFrom = pointer.To(lkdr.Date(from.Time))
+        }</span>
+
+        <span class="cov0" title="0">it := etl.BatchIterator[int]{
+                BatchSize: u.batchSize,
+                Log:       log,
+                Key:       "offset",
+        }
+
+        return it.Run(func(log *etl.Logger, offset int, batchSize int) (nextOffset *int, errs error) </span><span class="cov0" title="0">{
+                in := &amp;lkdr.ReceiptIn{
+                        DateFrom: dateFrom,
+                        OrderBy:  "RECEIVE_DATE:ASC",
+                        Offset:   offset,
+                        Limit:    batchSize,
+                }
+
+                out, err := client.Receipt(ctx, in)
+                if log.Error(&amp;errs, err, "failed to get data from api") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">type Entities struct {
+                        Brands   []Brand   `json:"brands"`
+                        Receipts []Receipt `json:"receipts"`
+                }
+
+                entities, err := etl.ToViaJSON[Entities](out)
+                if log.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">if brands := entities.Brands; len(brands) &gt; 0 </span><span class="cov0" title="0">{
+                        if err := db.Clauses(etl.Upsert("id")).
+                                Create(brands).
+                                Error; log.Error(&amp;errs, err, "failed to update brands in db") </span><span class="cov0" title="0">{
+                                return
+                        }</span>
+
+                        <span class="cov0" title="0">log.Debug("updated brands in db", "count", len(brands))</span>
+                }
+
+                <span class="cov0" title="0">if receipts := entities.Receipts; len(receipts) &gt; 0 </span><span class="cov0" title="0">{
+                        for i := range receipts </span><span class="cov0" title="0">{
+                                receipts[i].UserPhone = u.phone
+                        }</span>
+
+                        <span class="cov0" title="0">if err := db.Clauses(etl.Upsert("key")).
+                                Create(receipts).
+                                Error; log.Error(&amp;errs, err, "failed to update receipts in db") </span><span class="cov0" title="0">{
+                                return
+                        }</span>
+
+                        <span class="cov0" title="0">log.Debug("updated receipts in db", "count", len(receipts))</span>
+                }
+
+                <span class="cov0" title="0">if out.HasMore </span><span class="cov0" title="0">{
+                        nextOffset = pointer.To(offset + batchSize)
+                }</span>
+
+                <span class="cov0" title="0">log.Debug("batch update finished")
+
+                return</span>
+        })
+}
+
+type fiscalData struct {
+        phone     string
+        batchSize int
+}
+
+func (u *fiscalData) entity() string <span class="cov0" title="0">{
+        return "fiscalData"
+}</span>
+
+func (u *fiscalData) run(ctx context.Context, log *etl.Logger, client Client, db *gorm.DB) error <span class="cov0" title="0">{
+        it := etl.BatchIterator[int]{
+                BatchSize: u.batchSize,
+                Log:       log,
+                Key:       "offset",
+        }
+
+        return it.Run(func(log *etl.Logger, offset int, batchSize int) (nextValue *int, errs error) </span><span class="cov0" title="0">{
+                var pendingReceipts []struct {
+                        Key           string
+                        HasFiscalData bool
+                }
+
+                if err := db.Model(new(Receipt)).
+                        Select("receipts.key, fiscal_data.receipt_key is not null as has_fiscal_data").
+                        Joins("left join fiscal_data on receipts.key = fiscal_data.receipt_key").
+                        Where("receipts.user_phone = ?", u.phone).
+                        Order("receive_date asc").
+                        Offset(offset).
+                        Limit(batchSize).
+                        Scan(&amp;pendingReceipts).
+                        Error; log.Error(&amp;errs, err, "failed to select pending receipts") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">count := 0
+                for _, pendingReceipt := range pendingReceipts </span><span class="cov0" title="0">{
+                        if pendingReceipt.HasFiscalData </span><span class="cov0" title="0">{
+                                continue</span>
+                        }
+
+                        <span class="cov0" title="0">key := pendingReceipt.Key
+                        log := log.WithDesc("key", key)
+                        out, err := client.FiscalData(ctx, &amp;lkdr.FiscalDataIn{Key: key})
+                        if err != nil </span><span class="cov0" title="0">{
+                                msg := "failed to get data from api"
+                                if strings.Contains(err.Error(), "Внутреняя ошибка. Попробуйте еще раз.") </span><span class="cov0" title="0">{
+                                        log.Warn(msg, util.Error(err))
+                                        continue</span>
+                                }
+
+                                <span class="cov0" title="0">_ = log.Error(&amp;errs, err, msg)
+                                return</span>
+                        }
+
+                        <span class="cov0" title="0">entity, err := etl.ToViaJSON[FiscalData](out)
+                        if log.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
+                                return
+                        }</span>
+
+                        <span class="cov0" title="0">entity.Receipt.Key = key
+
+                        if err := db.Clauses(etl.Upsert("receipt_key")).
+                                Create(&amp;entity).
+                                Error; log.Error(&amp;errs, err, "failed to update entities in db") </span><span class="cov0" title="0">{
+                                return
+                        }</span>
+
+                        <span class="cov0" title="0">log.Debug("updated entity in db")
+                        count += 1</span>
+                }
+
+                <span class="cov0" title="0">if len(pendingReceipts) == batchSize </span><span class="cov0" title="0">{
+                        nextValue = pointer.To(offset + batchSize)
+                }</span>
+
+                <span class="cov0" title="0">return</span>
+        })
+}
+</pre>
+		
+		<pre class="file" id="file14" style="display: none">package etl
+
+import (
+        "fmt"
+        "log/slog"
+
+        "github.com/jfk9w/hoarder/internal/util"
+
+        "github.com/pkg/errors"
+        "go.uber.org/multierr"
+)
+
+type Logger struct {
+        *slog.Logger
+        desc string
+}
+
+func (l *Logger) Error(errs *error, err error, desc string) bool <span class="cov0" title="0">{
+        if err == nil </span><span class="cov0" title="0">{
+                return false
+        }</span>
+
+        <span class="cov0" title="0">l.Logger.Error(desc, util.Error(err))
+        if ldesc := l.desc; ldesc != "" </span><span class="cov0" title="0">{
+                desc = fmt.Sprintf("%s: %s", ldesc, desc)
+        }</span>
+
+        <span class="cov0" title="0">return multierr.AppendInto(errs, errors.New(desc))</span>
+}
+
+func (l *Logger) With(args ...any) *Logger <span class="cov0" title="0">{
+        return &amp;Logger{
+                Logger: l.Logger.With(args...),
+        }
+}</span>
+
+func (l *Logger) WithDesc(key, value string) *Logger <span class="cov0" title="0">{
+        return &amp;Logger{
+                Logger: l.Logger.With(slog.String(key, value)),
+                desc:   fmt.Sprintf("%s %s", key, value),
+        }
+}</span>
+</pre>
+		
+		<pre class="file" id="file15" style="display: none">package etl
+
+import (
+        "context"
+        "log/slog"
+
+        "github.com/jfk9w/hoarder/internal/util"
+        "github.com/jfk9w/hoarder/internal/util/executors"
+
+        "github.com/pkg/errors"
+)
+
+type Pipeline interface {
+        Run(ctx context.Context, log *Logger, username string) error
+}
+
+type Registry struct {
+        pipelines map[string]Pipeline
+        mutex     util.MultiMutex[string]
+}
+
+func (r *Registry) Register(id string, pipeline Pipeline) <span class="cov0" title="0">{
+        if r.pipelines == nil </span><span class="cov0" title="0">{
+                r.pipelines = make(map[string]Pipeline)
+        }</span>
+
+        <span class="cov0" title="0">r.pipelines[id] = pipeline</span>
+}
+
+func (r *Registry) Run(ctx context.Context, log *slog.Logger, username string) error <span class="cov0" title="0">{
+        unlock, ok := r.mutex.TryLock(username)
+        if !ok </span><span class="cov0" title="0">{
+                return errors.New("already running")
+        }</span>
+
+        <span class="cov0" title="0">defer unlock()
+
+        executor := executors.Parallel(log, "pipeline")
+        for id, pipeline := range r.pipelines </span><span class="cov0" title="0">{
+                executor.Run(id, func(log *slog.Logger) error </span><span class="cov0" title="0">{
+                        log.Debug("pipeline started")
+                        defer log.Debug("pipeline completed")
+                        return pipeline.Run(ctx, &amp;Logger{Logger: log}, username)
+                }</span>)
+        }
+
+        <span class="cov0" title="0">return executor.Wait()</span>
+}
+</pre>
+		
+		<pre class="file" id="file16" style="display: none">package etl
+
+import (
+        "bufio"
+        "context"
+        "fmt"
+        "os"
+        "strings"
+        "time"
+
+        "github.com/pkg/errors"
+)
+
+type RequestInputFunc func(ctx context.Context, text string) (string, error)
+
+type requestInputFuncKey struct{}
+
+func WithRequestInputFunc(ctx context.Context, fn RequestInputFunc) context.Context <span class="cov0" title="0">{
+        return context.WithValue(ctx, requestInputFuncKey{}, fn)
+}</span>
+
+func GetRequestInputFunc(ctx context.Context) RequestInputFunc <span class="cov0" title="0">{
+        if fn, _ := ctx.Value(requestInputFuncKey{}).(RequestInputFunc); fn != nil </span><span class="cov0" title="0">{
+                return func(ctx context.Context, text string) (string, error) </span><span class="cov0" title="0">{
+                        ctx, cancel := context.WithTimeout(ctx, time.Minute)
+                        defer cancel()
+                        return fn(ctx, text)
+                }</span>
+        }
+
+        <span class="cov0" title="0">return nil</span>
+}
+
+var RequestInputStdin RequestInputFunc = func(ctx context.Context, text string) (string, error) <span class="cov0" title="0">{
+        reader := bufio.NewReader(os.Stdin)
+        fmt.Printf("%s: ", text)
+        text, err := reader.ReadString('\n')
+        if err != nil </span><span class="cov0" title="0">{
+                return "", errors.Wrap(err, "read line from stdin")
+        }</span>
+
+        <span class="cov0" title="0">return strings.Trim(text, " \n\t\v"), nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file17" style="display: none">package tinkoff
+
+import (
+        "context"
+        "fmt"
+
+        "github.com/jfk9w/hoarder/internal/etl"
+)
+
+type authorizer struct {
+        requestInputFn etl.RequestInputFunc
+}
+
+func (a *authorizer) GetConfirmationCode(ctx context.Context, phone string) (string, error) <span class="cov0" title="0">{
+        return a.requestInputFn(ctx, fmt.Sprintf(`Код подтверждения для "Тинькофф" • %s:`, phone))
+}</span>
+</pre>
+		
+		<pre class="file" id="file18" style="display: none">package tinkoff
+
+import (
+        "database/sql/driver"
+        "time"
+
+        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/pkg/errors"
+)
+
+type Milliseconds struct {
+        tinkoff.Milliseconds
+}
+
+func (ms Milliseconds) GormDataType() string <span class="cov0" title="0">{
+        return "time"
+}</span>
+
+func (ms Milliseconds) Value() (driver.Value, error) <span class="cov0" title="0">{
+        return ms.Time(), nil
+}</span>
+
+func (ms *Milliseconds) Scan(value any) error <span class="cov0" title="0">{
+        if value, ok := value.(time.Time); ok </span><span class="cov0" title="0">{
+                ms.Milliseconds = tinkoff.Milliseconds(value)
+                return nil
+        }</span>
+
+        <span class="cov0" title="0">return errors.Errorf("expected time.Time, got %T", value)</span>
+}
+
+type Seconds struct {
+        tinkoff.Seconds
+}
+
+func (s Seconds) GormDataType() string <span class="cov0" title="0">{
+        return "time"
+}</span>
+
+func (s Seconds) Value() (driver.Value, error) <span class="cov0" title="0">{
+        return s.Time(), nil
+}</span>
+
+func (s *Seconds) Scan(value any) error <span class="cov0" title="0">{
+        if value, ok := value.(time.Time); ok </span><span class="cov0" title="0">{
+                s.Seconds = tinkoff.Seconds(value)
+                return nil
+        }</span>
+
+        <span class="cov0" title="0">return errors.Errorf("expected time.Time, got %T", value)</span>
+}
+
+type DateTimeMilliOffset struct {
+        tinkoff.DateTimeMilliOffset
+}
+
+func (dt DateTimeMilliOffset) GormDataType() string <span class="cov0" title="0">{
+        return "time"
+}</span>
+
+func (dt DateTimeMilliOffset) Value() (driver.Value, error) <span class="cov0" title="0">{
+        return dt.Time(), nil
+}</span>
+
+func (dt *DateTimeMilliOffset) Scan(value any) error <span class="cov0" title="0">{
+        if value, ok := value.(time.Time); ok </span><span class="cov0" title="0">{
+                dt.DateTimeMilliOffset = tinkoff.DateTimeMilliOffset(value)
+                return nil
+        }</span>
+
+        <span class="cov0" title="0">return errors.Errorf("expected time.Time, got %T", value)</span>
+}
+
+type DateTime struct {
+        tinkoff.DateTime
+}
+
+func (dt DateTime) GormDataType() string <span class="cov0" title="0">{
+        return "time"
+}</span>
+
+func (dt DateTime) Value() (driver.Value, error) <span class="cov0" title="0">{
+        return dt.Time(), nil
+}</span>
+
+func (dt *DateTime) Scan(value any) error <span class="cov0" title="0">{
+        if value, ok := value.(time.Time); ok </span><span class="cov0" title="0">{
+                dt.DateTime = tinkoff.DateTime(value)
+                return nil
+        }</span>
+
+        <span class="cov0" title="0">return errors.Errorf("expected time.Time, got %T", value)</span>
+}
+
+type Date struct {
+        tinkoff.Date
+}
+
+func (d Date) GormDataType() string <span class="cov0" title="0">{
+        return "date"
+}</span>
+
+func (d Date) Value() (driver.Value, error) <span class="cov0" title="0">{
+        return d.Time(), nil
+}</span>
+
+func (d *Date) Scan(value any) error <span class="cov0" title="0">{
+        if value, ok := value.(time.Time); ok </span><span class="cov0" title="0">{
+                d.Date = tinkoff.Date(value)
+                return nil
+        }</span>
+
+        <span class="cov0" title="0">return errors.Errorf("expected time.Time, got %T", value)</span>
+}
+
+type User struct {
+        Phone string `gorm:"primaryKey"`
+        Name  string `gorm:"index"`
+}
+
+type Session struct {
+        UserPhone string `json:"-" gorm:"primaryKey"`
+        User      User   `json:"-" gorm:"constraint:OnDelete:CASCADE"`
+
+        ID string
+}
+
+type Currency struct {
+        Code    uint   `json:"code" gorm:"primaryKey;autoIncrement:false"`
+        Name    string `json:"name" gorm:"index"`
+        StrCode string `json:"strCode"`
+}
+
+type MultiCardCluster struct {
+        Id string `json:"id"`
+}
+
+type Card struct {
+        AccountId string `json:"-" gorm:"index"`
+
+        Id               string            `json:"id" gorm:"primaryKey"`
+        StatusCode       string            `json:"statusCode"`
+        Status           string            `json:"status"`
+        PinSet           bool              `json:"pinSet"`
+        Expiration       Milliseconds      `json:"expiration"`
+        CardDesign       string            `json:"cardDesign"`
+        Ucid             string            `json:"ucid"`
+        PaymentSystem    string            `json:"paymentSystem"`
+        FrozenCard       bool              `json:"frozenCard"`
+        HasWrongPins     bool              `json:"hasWrongPins"`
+        Value            string            `json:"value"`
+        IsEmbossed       bool              `json:"isEmbossed"`
+        IsVirtual        bool              `json:"isVirtual"`
+        CreationDate     Milliseconds      `json:"creationDate"`
+        MultiCardCluster *MultiCardCluster `json:"multiCardCluster,omitempty" gorm:"embedded;embeddedPrefix:multi_card_cluster_"`
+        Name             string            `json:"name"`
+        IsPaymentDevice  bool              `json:"isPaymentDevice"`
+        Primary          bool              `json:"primary"`
+        CardIssueType    *string           `json:"cardIssueType,omitempty"`
+        SharedResourceId *string           `json:"sharedResourceId,omitempty"`
+}
+
+type Loyalty struct {
+        ProgramName            string   `json:"programName"`
+        ProgramCode            string   `json:"programCode"`
+        AccountBackgroundColor string   `json:"accountBackgroundColor"`
+        CashbackProgram        bool     `json:"cashbackProgram"`
+        CoreGroup              string   `json:"coreGroup"`
+        LoyaltyPointsId        uint8    `json:"loyaltyPointsId"`
+        AccrualBonuses         *float64 `json:"accrualBonuses,omitempty"`
+        LinkedBonuses          *string  `json:"linkedBonuses,omitempty"`
+        TotalAvailableBonuses  *float64 `json:"totalAvailableBonuses,omitempty"`
+        AvailableBonuses       *float64 `json:"availableBonuses,omitempty"`
+}
+
+type AccountShared struct {
+        Scopes     []string     `json:"scopes"`
+        StartDate  Milliseconds `json:"startDate"`
+        OwnerName  string       `json:"ownerName"`
+        SharStatus string       `json:"sharStatus"`
+}
+
+type AccountCreditLimit struct {
+        CreditLimitCurrencyCode uint     `json:"-" gorm:"index"`
+        CreditLimitCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        CreditLimitValue float64 `json:"value"`
+}
+
+type AccountMoneyAmount struct {
+        MoneyAmountCurrencyCode uint     `json:"-" gorm:"index"`
+        MoneyAmountCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        MoneyAmountValue float64 `json:"value"`
+}
+
+type AccountDebtBalance struct {
+        DebtBalanceCurrencyCode uint     `json:"-" gorm:"index"`
+        DebtBalanceCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        DebtBalanceValue float64 `json:"value"`
+}
+
+type AccountCurrentMinimalPayment struct {
+        CurrentMinimalPaymentCurrencyCode uint     `json:"-" gorm:"index"`
+        CurrentMinimalPaymentCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        CurrentMinimalPaymentValue float64 `json:"value"`
+}
+
+type AccountPastDueDebt struct {
+        PastDueDebtCurrencyCode uint     `json:"-" gorm:"index"`
+        PastDueDebtCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        PastDueDebtValue float64 `json:"value"`
+}
+
+type AccountDebtAmount struct {
+        DebtAmountCurrencyCode uint     `json:"-" gorm:"index"`
+        DebtAmountCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        DebtAmountValue float64 `json:"value"`
+}
+
+type Account struct {
+        UserPhone string `json:"-" gorm:"index"`
+        User      User   `json:"-" gorm:"constraint:OnDelete:CASCADE"`
+
+        CurrencyCode *uint     `json:"-" gorm:"index"`
+        Currency     *Currency `json:"currency,omitempty" gorm:"constraint:OnDelete:CASCADE"`
+
+        Deleted bool `json:"-" gorm:"index"`
+
+        Id                    string                        `json:"id" gorm:"primaryKey"`
+        CreditLimit           *AccountCreditLimit           `json:"creditLimit,omitempty" gorm:"embedded"`
+        MoneyAmount           *AccountMoneyAmount           `json:"moneyAmount,omitempty" gorm:"embedded"`
+        DebtBalance           *AccountDebtBalance           `json:"debtBalance,omitempty" gorm:"embedded"`
+        CurrentMinimalPayment *AccountCurrentMinimalPayment `json:"currentMinimalPayment,omitempty" gorm:"embedded"`
+        ClientUnverifiedFlag  *string                       `json:"clientUnverifiedFlag,omitempty"`
+        IdentificationState   *string                       `json:"identificationState,omitempty"`
+        Status                *string                       `json:"status,omitempty"`
+        EmoneyFlag            *bool                         `json:"emoneyFlag,omitempty"`
+        NextStatementDate     *Milliseconds                 `json:"nextStatementDate,omitempty"`
+        DueDate               *Milliseconds                 `json:"dueDate,omitempty"`
+        Cards                 []Card                        `json:"cards,omitempty" gorm:"constraint:OnDelete:CASCADE;foreignKey:AccountId"`
+        MultiCardCluster      *MultiCardCluster             `json:"multiCardCluster,omitempty" gorm:"embedded;embeddedPrefix:multi_card_cluster_"`
+        LoyaltyId             *string                       `json:"loyaltyId,omitempty"`
+        MoneyPotFlag          *bool                         `json:"moneyPotFlag,omitempty"`
+        PartNumber            *string                       `json:"partNumber,omitempty"`
+        PastDueDebt           *AccountPastDueDebt           `json:"pastDueDebt,omitempty" gorm:"embedded"`
+        Name                  string                        `json:"name"`
+        AccountType           string                        `json:"accountType"`
+        Hidden                bool                          `json:"hidden"`
+        SharedByMeFlag        *bool                         `json:"sharedByMeFlag,omitempty"`
+        Loyalty               *Loyalty                      `json:"loyalty,omitempty" gorm:"embedded;embeddedPrefix:loyalty_"`
+        CreationDate          *Milliseconds                 `json:"creationDate,omitempty"`
+        DebtAmount            *AccountDebtAmount            `json:"debtAmount,omitempty" gorm:"embedded"`
+        LastStatementDate     *Milliseconds                 `json:"lastStatementDate,omitempty"`
+        DueColor              *int                          `json:"dueColor,omitempty"`
+        LinkedAccountNumber   *string                       `json:"linkedAccountNumber,omitempty"`
+        IsKidsSaving          *bool                         `json:"isKidsSaving,omitempty"`
+        IsCrowdfunding        *bool                         `json:"isCrowdfunding,omitempty"`
+        //Shared                *AccountShared    `json:"shared,omitempty"`
+}
+
+type Category struct {
+        Id   string `json:"id" gorm:"primaryKey"`
+        Name string `json:"name" gorm:"index"`
+}
+
+type Location struct {
+        OperationId string `json:"-" gorm:"primaryKey"`
+        DbIdx       int    `json:"dbIdx" gorm:"primaryKey"`
+
+        Latitude  float64 `json:"latitude"`
+        Longitude float64 `json:"longitude"`
+}
+
+type LoyaltyAmount struct {
+        Value               float64 `json:"value"`
+        LoyaltyProgramId    string  `json:"loyaltyProgramId"`
+        Loyalty             string  `json:"loyalty"`
+        Name                string  `json:"name"`
+        LoyaltySteps        uint8   `json:"loyaltySteps"`
+        LoyaltyPointsId     uint8   `json:"loyaltyPointsId"`
+        LoyaltyPointsName   string  `json:"loyaltyPointsName"`
+        LoyaltyImagine      bool    `json:"loyaltyImagine"`
+        PartialCompensation bool    `json:"partialCompensation"`
+}
+
+type LoyaltyBonus struct {
+        OperationId string `json:"-" gorm:"primaryKey"`
+        DbIdx       int    `json:"dbIdx" gorm:"primaryKey"`
+
+        Description      string        `json:"description"`
+        Icon             string        `json:"icon"`
+        LoyaltyType      string        `json:"loyaltyType"`
+        Amount           LoyaltyAmount `json:"amount" gorm:"embedded"`
+        CompensationType string        `json:"compensationType"`
+}
+
+type Region struct {
+        Country    *string `json:"country,omitempty"`
+        City       *string `json:"city,omitempty"`
+        Address    *string `json:"address,omitempty"`
+        Zip        *string `json:"zip,omitempty"`
+        AddressRus *string `json:"addressRus,omitempty"`
+}
+
+type Merchant struct {
+        Name   string  `json:"name" gorm:"index"`
+        Region *Region `json:"region,omitempty" gorm:"embedded"`
+}
+
+type SpendingCategory struct {
+        Id   string `json:"id" gorm:"primaryKey"`
+        Name string `json:"name" gorm:"index"`
+}
+
+type Brand struct {
+        Name          string  `json:"name" gorm:"index"`
+        BaseTextColor *string `json:"baseTextColor,omitempty"`
+        Logo          *string `json:"logo,omitempty"`
+        Id            string  `json:"id" gorm:"primaryKey"`
+        RoundedLogo   bool    `json:"roundedLogo"`
+        BaseColor     *string `json:"baseColor,omitempty"`
+        LogoFile      *string `json:"logoFile,omitempty"`
+        Link          *string `json:"link,omitempty"`
+        SvgLogoFile   *string `json:"svgLogoFile"`
+}
+
+type AdditionalInfo struct {
+        OperationId string `json:"-" gorm:"primaryKey"`
+        DbIdx       int    `json:"dbIdx" gorm:"primaryKey"`
+
+        FieldName  string `json:"fieldName"`
+        FieldValue string `json:"fieldValue"`
+}
+
+type LoyaltyPaymentAmount struct {
+        LoyaltyAmount `gorm:"embedded"`
+        Price         float64 `json:"price"`
+}
+
+type LoyaltyPayment struct {
+        OperationId string `json:"-" gorm:"primaryKey"`
+        DbIdx       int    `json:"dbIdx" gorm:"primaryKey"`
+
+        Amount   LoyaltyPaymentAmount `json:"amount" gorm:"embedded"`
+        Status   string               `json:"status"`
+        SoldTime *Milliseconds        `json:"soldTime"`
+}
+
+type LoyaltyBonusSummary struct {
+        Amount float64 `json:"amount"`
+}
+
+type PaymentFeeAmount struct {
+        FeeAmountCurrencyCode uint     `json:"-" gorm:"index"`
+        FeeAmountCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        FeeAmountValue float64 `json:"value"`
+}
+
+type Payment struct {
+        OperationId string `json:"-" gorm:"primaryKey"`
+
+        SourceIsQr      bool              `json:"sourceIsQr"`
+        BankAccountId   string            `json:"bankAccountId"`
+        PaymentId       string            `json:"paymentId"`
+        ProviderGroupId *string           `json:"providerGroupId,omitempty"`
+        PaymentType     string            `json:"paymentType"`
+        FeeAmount       *PaymentFeeAmount `json:"feeAmount,omitempty" gorm:"embedded"`
+        ProviderId      string            `json:"providerId"`
+        HasPaymentOrder bool              `json:"hasPaymentOrder"`
+        Comment         string            `json:"comment"`
+        IsQrPayment     bool              `json:"isQrPayment"`
+        //FieldsValues       map[string]any `json:"fieldsValues"`
+        Repeatable         bool    `json:"repeatable"`
+        CardNumber         string  `json:"cardNumber"`
+        TemplateId         *string `json:"templateId,omitempty"`
+        TemplateIsFavorite *bool   `json:"templateIsFavorite,omitempty"`
+}
+
+type Subgroup struct {
+        Id   string  `json:"id" gorm:"primaryKey"`
+        Name *string `json:"name,omitempty" gorm:"index"`
+}
+
+type OperationCashbackAmount struct {
+        CashbackCurrencyCode uint     `json:"-" gorm:"index"`
+        CashbackCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        CashbackValue float64 `json:"value"`
+}
+
+type OperationAmount struct {
+        CurrencyCode uint     `json:"-" gorm:"index"`
+        Currency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        Value float64 `json:"value"`
+}
+
+type OperationAccountAmount struct {
+        AccountCurrencyCode uint     `json:"-" gorm:"index"`
+        AccountCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        AccountValue float64 `json:"value"`
+}
+
+type Operation struct {
+        AccountId string  `json:"account" gorm:"index"`
+        Account   Account `json:"-" gorm:"constraint:OnDelete:CASCADE"`
+
+        BrandId *string `json:"-" gorm:"index"`
+        Brand   *Brand  `json:"brand,omitempty" gorm:"constraint:OnDelete:CASCADE"`
+
+        SpendingCategoryId string           `json:"-" gorm:"index"`
+        SpendingCategory   SpendingCategory `json:"spendingCategory" gorm:"constraint:OnDelete:CASCADE"`
+
+        CategoryId string   `json:"-" gorm:"index"`
+        Category   Category `json:"category" gorm:"constraint:OnDelete:CASCADE"`
+
+        SubgroupId *string   `json:"-" gorm:"index"`
+        Subgroup   *Subgroup `json:"subgroup,omitempty" gorm:"constraint:OnDelete:CASCADE"`
+
+        IsDispute              bool                    `json:"isDispute"`
+        IsOffline              bool                    `json:"isOffline"`
+        HasStatement           bool                    `json:"hasStatement"`
+        IsSuspicious           bool                    `json:"isSuspicious"`
+        AuthorizationId        *string                 `json:"authorizationId,omitempty"`
+        IsInner                bool                    `json:"isInner" gorm:"index"`
+        Id                     string                  `json:"id" gorm:"primaryKey"`
+        Status                 string                  `json:"status" gorm:"index"`
+        OperationTransferred   bool                    `json:"operationTransferred"`
+        IdSourceType           string                  `json:"idSourceType"`
+        HasShoppingReceipt     *bool                   `json:"hasShoppingReceipt,omitempty" gorm:"index"`
+        Type                   string                  `json:"type" gorm:"index"`
+        Locations              []Location              `json:"locations,omitempty" gorm:"constraint:OnDelete:CASCADE;foreignKey:OperationId"`
+        LoyaltyBonus           []LoyaltyBonus          `json:"loyaltyBonus,omitempty" gorm:"constraint:OnDelete:CASCADE;foreignKey:OperationId"`
+        CashbackAmount         OperationCashbackAmount `json:"cashbackAmount" gorm:"embedded"`
+        AuthMessage            *string                 `json:"authMessage,omitempty"`
+        Description            string                  `json:"description"`
+        IsTemplatable          bool                    `json:"isTemplatable"`
+        Cashback               float64                 `json:"cashback"`
+        Amount                 OperationAmount         `json:"amount" gorm:"embedded"`
+        OperationTime          Milliseconds            `json:"operationTime" gorm:"index"`
+        IsHce                  bool                    `json:"isHce"`
+        Mcc                    uint                    `json:"mcc"`
+        AdditionalInfo         []AdditionalInfo        `json:"additionalInfo,omitempty" gorm:"constraint:OnDelete:CASCADE;foreignKey:OperationId"`
+        VirtualPaymentType     uint8                   `json:"virtualPaymentType"`
+        Ucid                   *string                 `json:"ucid,omitempty"`
+        Merchant               *Merchant               `json:"merchant,omitempty" gorm:"embedded;embeddedPrefix:merchant_"`
+        Card                   *string                 `json:"card,omitempty" gorm:"index"`
+        LoyaltyPayment         []LoyaltyPayment        `json:"loyaltyPayment,omitempty" gorm:"constraint:OnDelete:CASCADE;foreignKey:OperationId"`
+        TrancheCreationAllowed bool                    `json:"trancheCreationAllowed"`
+        Group                  *string                 `json:"group,omitempty"`
+        MccString              string                  `json:"mccString"`
+        CardPresent            bool                    `json:"cardPresent"`
+        IsExternalCard         bool                    `json:"isExternalCard"`
+        CardNumber             *string                 `json:"cardNumber,omitempty"`
+        AccountAmount          OperationAccountAmount  `json:"accountAmount" gorm:"embedded"`
+        LoyaltyBonusSummary    *LoyaltyBonusSummary    `json:"loyaltyBonusSummary,omitempty" gorm:"embedded;embeddedPrefix:loyalty_bonus_summary_"`
+        TypeSerno              *uint                   `json:"typeSerno"`
+        Payment                *Payment                `json:"payment,omitempty" gorm:"constraint:OnDelete:CASCADE;foreignKey:OperationId"`
+        OperationPaymentType   *string                 `json:"operationPaymentType,omitempty"`
+        DebitingTime           *Milliseconds           `json:"debitingTime,omitempty" gorm:"index"`
+        PosId                  *string                 `json:"posId,omitempty"`
+        Subcategory            *string                 `json:"subcategory,omitempty" gorm:"index"`
+        SenderAgreement        *string                 `json:"senderAgreement,omitempty"`
+        PointOfSaleId          *uint64                 `json:"pointOfSaleId,omitempty"`
+        Compensation           *string                 `json:"compensation,omitempty"`
+        InstallmentStatus      *string                 `json:"installmentStatus,omitempty"`
+        SenderDetails          *string                 `json:"senderDetails,omitempty"`
+        PartnerType            *string                 `json:"partnerType,omitempty"`
+        Nomination             *string                 `json:"nomination,omitempty"`
+        Message                *string                 `json:"message,omitempty"`
+        TrancheId              *string                 `json:"trancheId,omitempty"`
+}
+
+type ReceiptItem struct {
+        OperationId string `json:"-" gorm:"primaryKey"`
+        DbIdx       int    `json:"dbIdx" gorm:"primaryKey"`
+
+        Name     string   `json:"name" gorm:"index"`
+        Price    float64  `json:"price"`
+        Sum      float64  `json:"sum"`
+        Quantity float64  `json:"quantity"`
+        NdsRate  *uint8   `json:"ndsRate"`
+        Nds      *uint8   `json:"nds"`
+        Nds10    *float64 `json:"nds10,omitempty"`
+        Nds18    *float64 `json:"nds18,omitempty"`
+        BrandId  *uint64  `json:"brand_id,omitempty"`
+        GoodId   *uint64  `json:"good_id,omitempty"`
+}
+
+type Receipt struct {
+        OperationId string    `json:"-" gorm:"primaryKey"`
+        Operation   Operation `json:"-" gorm:"constraint:OnDelete:CASCADE"`
+
+        RetailPlace             *string       `json:"retailPlace,omitempty"`
+        RetailPlaceAddress      *string       `json:"retailPlaceAddress,omitempty"`
+        CreditSum               *float64      `json:"creditSum,omitempty"`
+        ProvisionSum            *float64      `json:"provisionSum,omitempty"`
+        FiscalDriveNumber       *uint64       `json:"fiscalDriveNumber,omitempty"`
+        OperationType           uint8         `json:"operationType"`
+        CashTotalSum            float64       `json:"cashTotalSum"`
+        ShiftNumber             uint          `json:"shiftNumber"`
+        KktRegId                string        `json:"kktRegId"`
+        Items                   []ReceiptItem `json:"items" gorm:"constraint:OnDelete:CASCADE;foreignKey:OperationId"`
+        TotalSum                float64       `json:"totalSum"`
+        EcashTotalSum           float64       `json:"ecashTotalSum"`
+        Nds10                   *float64      `json:"nds10,omitempty"`
+        Nds18                   *float64      `json:"nds18,omitempty"`
+        UserInn                 string        `json:"userInn"`
+        DateTime                Seconds       `json:"dateTime"`
+        TaxationType            uint8         `json:"taxationType"`
+        PrepaidSum              *float64      `json:"prepaidSum,omitempty"`
+        FiscalSign              uint64        `json:"fiscalSign"`
+        RequestNumber           uint          `json:"requestNumber"`
+        Operator                *string       `json:"operator,omitempty"`
+        AppliedTaxationType     uint8         `json:"appliedTaxationType"`
+        FiscalDocumentNumber    uint64        `json:"fiscalDocumentNumber"`
+        User                    *string       `json:"user,omitempty"`
+        FiscalDriveNumberString string        `json:"fiscalDriveNumberString"`
+}
+
+type StatementPeriod struct {
+        Start Milliseconds `json:"start"`
+        End   Milliseconds `json:"end"`
+}
+
+type StatementOverdraftFee struct {
+        OverdraftFeeCurrencyCode uint     `json:"-" gorm:"index"`
+        OverdraftFeeCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        OverdraftFeeValue float64 `json:"value"`
+}
+
+type StatementExpense struct {
+        ExpenseCurrencyCode uint     `json:"-" gorm:"index"`
+        ExpenseCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        ExpenseValue float64 `json:"value"`
+}
+
+type StatementOverLimitDebt struct {
+        OverLimitDebtCurrencyCode uint     `json:"-" gorm:"index"`
+        OverLimitDebtCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        OverLimitDebtValue float64 `json:"value"`
+}
+
+type StatementPeriodEndBalance struct {
+        PeriodEndBalanceCurrencyCode uint     `json:"-" gorm:"index"`
+        PeriodEndBalanceCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        PeriodEndBalanceValue float64 `json:"value"`
+}
+
+type StatementArrestAmount struct {
+        ArrestAmountCurrencyCode uint     `json:"-" gorm:"index"`
+        ArrestAmountCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        ArrestAmountValue float64 `json:"value"`
+}
+
+type StatementOtherBonus struct {
+        OtherBonusCurrencyCode uint     `json:"-" gorm:"index"`
+        OtherBonusCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        OtherBonusValue float64 `json:"value"`
+}
+
+type StatementCreditLimit struct {
+        CreditLimitCurrencyCode uint     `json:"-" gorm:"index"`
+        CreditLimitCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        CreditLimitValue float64 `json:"value"`
+}
+
+type StatementTranchesMonthlyPayment struct {
+        TranchesMonthlyPaymentCurrencyCode uint     `json:"-" gorm:"index"`
+        TranchesMonthlyPaymentCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        TranchesMonthlyPaymentValue float64 `json:"value"`
+}
+
+type StatementBilledDebt struct {
+        BilledDebtCurrencyCode uint     `json:"-" gorm:"index"`
+        BilledDebtCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        BilledDebtValue float64 `json:"value"`
+}
+
+type StatementCashback struct {
+        CashbackCurrencyCode uint     `json:"-" gorm:"index"`
+        CashbackCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        CashbackValue float64 `json:"value"`
+}
+
+type StatementBalance struct {
+        BalanceCurrencyCode uint     `json:"-" gorm:"index"`
+        BalanceCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        BalanceValue float64 `json:"value"`
+}
+
+type StatementHighCashback struct {
+        HighCashbackCurrencyCode uint     `json:"-" gorm:"index"`
+        HighCashbackCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        HighCashbackValue float64 `json:"value"`
+}
+
+type StatementPeriodStartBalance struct {
+        PeriodStartBalanceCurrencyCode uint     `json:"-" gorm:"index"`
+        PeriodStartBalanceCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        PeriodStartBalanceValue float64 `json:"value"`
+}
+
+type StatementLowCashback struct {
+        LowCashbackCurrencyCode uint     `json:"-" gorm:"index"`
+        LowCashbackCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        LowCashbackValue float64 `json:"value"`
+}
+
+type StatementAvailableLimit struct {
+        AvailableLimitCurrencyCode uint     `json:"-" gorm:"index"`
+        AvailableLimitCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        AvailableLimitValue float64 `json:"value"`
+}
+
+type StatementInterestBonus struct {
+        InterestBonusCurrencyCode uint     `json:"-" gorm:"index"`
+        InterestBonusCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        InterestBonusValue float64 `json:"value"`
+}
+
+type StatementInterest struct {
+        InterestCurrencyCode uint     `json:"-" gorm:"index"`
+        InterestCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        InterestValue float64 `json:"value"`
+}
+
+type StatementIncome struct {
+        IncomeCurrencyCode uint     `json:"-" gorm:"index"`
+        IncomeCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        IncomeValue float64 `json:"value"`
+}
+
+type StatementCreditBonus struct {
+        CreditBonusCurrencyCode uint     `json:"-" gorm:"index"`
+        CreditBonusCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        CreditBonusValue float64 `json:"value"`
+}
+
+type StatementOtherCashback struct {
+        OtherCashbackCurrencyCode uint     `json:"-" gorm:"index"`
+        OtherCashbackCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        OtherCashbackValue float64 `json:"value"`
+}
+
+type StatementMinimalPaymentAmount struct {
+        MinimalPaymentAmountCurrencyCode uint     `json:"-" gorm:"index"`
+        MinimalPaymentAmountCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        MinimalPaymentAmountValue float64 `json:"value"`
+}
+
+type StatementPastDueDebt struct {
+        PastDueDebtCurrencyCode uint     `json:"-" gorm:"index"`
+        PastDueDebtCurrency     Currency `json:"currency" gorm:"constraint:OnDelete:CASCADE"`
+
+        PastDueDebtValue float64 `json:"value"`
+}
+
+type Statement struct {
+        AccountId string  `json:"-" gorm:"index"`
+        Account   Account `json:"-" gorm:"constraint:OnDelete:CASCADE"`
+
+        OverdraftFee           *StatementOverdraftFee           `json:"overdraftFee,omitempty" gorm:"embedded"`
+        Expense                StatementExpense                 `json:"expense" gorm:"embedded"`
+        OverLimitDebt          *StatementOverLimitDebt          `json:"overLimitDebt,omitempty" gorm:"embedded"`
+        PeriodEndBalance       StatementPeriodEndBalance        `json:"periodEndBalance" gorm:"embedded"`
+        ArrestAmount           *StatementArrestAmount           `json:"arrestAmount,omitempty" gorm:"embedded"`
+        OtherBonus             *StatementOtherBonus             `json:"otherBonus,omitempty" gorm:"embedded"`
+        CreditLimit            *StatementCreditLimit            `json:"creditLimit,omitempty" gorm:"embedded"`
+        TranchesMonthlyPayment *StatementTranchesMonthlyPayment `json:"tranchesMonthlyPayment,omitempty" gorm:"embedded"`
+        BilledDebt             *StatementBilledDebt             `json:"billedDebt,omitempty" gorm:"embedded"`
+        Cashback               StatementCashback                `json:"cashback" gorm:"embedded"`
+        Balance                StatementBalance                 `json:"balance" gorm:"embedded"`
+        HighCashback           *StatementHighCashback           `json:"highCashback,omitempty" gorm:"embedded"`
+        PeriodStartBalance     StatementPeriodStartBalance      `json:"periodStartBalance" gorm:"embedded"`
+        LowCashback            *StatementLowCashback            `json:"lowCashback,omitempty" gorm:"embedded"`
+        AvailableLimit         *StatementAvailableLimit         `json:"availableLimit,omitempty" gorm:"embedded"`
+        Id                     string                           `json:"id" gorm:"primaryKey"`
+        InterestBonus          *StatementInterestBonus          `json:"interestBonus,omitempty" gorm:"embedded"`
+        Interest               StatementInterest                `json:"interest" gorm:"embedded"`
+        Date                   Milliseconds                     `json:"date" gorm:"index"`
+        Income                 StatementIncome                  `json:"income" gorm:"embedded"`
+        CreditBonus            *StatementCreditBonus            `json:"creditBonus,omitempty" gorm:"embedded"`
+        LastPaymentDate        *Milliseconds                    `json:"lastPaymentDate,omitempty"`
+        OtherCashback          *StatementOtherCashback          `json:"otherCashback,omitempty" gorm:"embedded"`
+        MinimalPaymentAmount   *StatementMinimalPaymentAmount   `json:"minimalPaymentAmount,omitempty" gorm:"embedded"`
+        PastDueDebt            *StatementPastDueDebt            `json:"pastDueDebt,omitempty" gorm:"embedded"`
+        Period                 StatementPeriod                  `json:"period" gorm:"embedded;embeddedPrefix:period_"`
+        NoOverdue              *bool                            `json:"noOverdue,omitempty"`
+        Repaid                 *string                          `json:"repaid,omitempty"`
+}
+
+type ClientOfferEssenceMccCode struct {
+        ClientOfferEssenceId string `json:"-" gorm:"primaryKey"`
+        MccCode              string `json:"-" gorm:"primaryKey"`
+}
+
+type ClientOfferEssence struct {
+        ClientOfferId string `json:"-" gorm:"index"`
+
+        SpendingCategoryId *string `json:"-" gorm:"index"`
+        BrandId            *string `json:"-" gorm:"index"`
+
+        MccCodes []ClientOfferEssenceMccCode `json:"-" gorm:"constraint:OnDelete:CASCADE;foreignKey:ClientOfferEssenceId"`
+
+        Name         string `json:"name"`
+        Description  string `json:"description"`
+        BusinessType uint   `json:"businessType"`
+        IsActive     bool   `json:"isActive"`
+        BaseColor    string `json:"baseColor"`
+        //MccCodes     []string `json:"mccCodes,omitempty"`
+        Logo         string `json:"logo"`
+        ExternalCode string `json:"externalCode"`
+        ExternalId   string `json:"externalId"`
+        Id           string `json:"id" gorm:"primaryKey"`
+        Percent      uint   `json:"percent"`
+}
+
+type ClientOfferAttributes struct {
+        NotificationFlag bool `json:"notificationFlag"`
+}
+
+type ClientOfferAccount struct {
+        ClientOfferId string `json:"-" gorm:"primaryKey"`
+        AccountId     string `json:"-" gorm:"primaryKey"`
+}
+
+type ClientOffer struct {
+        UserPhone string `json:"-" gorm:"index"`
+        User      User   `json:"-" gorm:"constraint:OnDelete:CASCADE"`
+
+        Accounts []ClientOfferAccount `json:"-" gorm:"constraint:OnDelete:CASCADE;foreignKey:ClientOfferId"`
+
+        TypeCode              string                `json:"typeCode"`
+        AvailableEssenceCount uint                  `json:"availableEssenceCount"`
+        ActiveTo              Milliseconds          `json:"activeTo"`
+        Attributes            ClientOfferAttributes `json:"attributes" gorm:"embedded"`
+        ActiveFrom            Milliseconds          `json:"activeFrom"`
+        Essences              []ClientOfferEssence  `json:"essences" gorm:"constraint:OnDelete:CASCADE;foreignKey:ClientOfferId"`
+        DisplayTo             Milliseconds          `json:"displayTo"`
+        DisplayFrom           Milliseconds          `json:"displayFrom"`
+        //AccountIds            []string              `json:"accountIds"`
+        Id string `json:"id" gorm:"primaryKey"`
+}
+
+type InvestOperationType struct {
+        Deleted bool `json:"-" gorm:"index"`
+
+        Category      string `json:"category"`
+        OperationName string `json:"operationName"`
+        OperationType string `json:"operationType" gorm:"primaryKey"`
+}
+
+type InvestAmount struct {
+        Currency string  `json:"currency"`
+        Value    float64 `json:"value"`
+}
+
+type InvestTotals struct {
+        ExpectedYield                InvestAmount `json:"expectedYield" gorm:"embedded;embeddedPrefix:expected_yield_"`
+        ExpectedYieldRelative        float64      `json:"expectedYieldRelative"`
+        ExpectedYieldPerDay          InvestAmount `json:"expectedYieldPerDay" gorm:"embedded;embeddedPrefix:expected_yield_per_day_"`
+        ExpectedYieldPerDayRelative  float64      `json:"expectedYieldPerDayRelative"`
+        ExpectedAverageYield         InvestAmount `json:"expectedAverageYield" gorm:"embedded;embeddedPrefix:expected_average_yield_"`
+        ExpectedAverageYieldRelative float64      `json:"expectedAverageYieldRelative"`
+        TotalAmount                  InvestAmount `json:"totalAmount" gorm:"embedded;embeddedPrefix:total_amount_"`
+}
+
+type InvestAccount struct {
+        UserPhone string `json:"-" gorm:"index"`
+        User      User   `json:"-" gorm:"constraint:OnDelete:CASCADE"`
+
+        Deleted bool `json:"-" gorm:"index"`
+
+        Id            string `json:"brokerAccountId" gorm:"primaryKey"`
+        Type          string `json:"brokerAccountType"`
+        Name          string `json:"name"`
+        OpenedDate    Date   `json:"openedDate"`
+        Order         int    `json:"order"`
+        Status        string `json:"status"`
+        IsVisible     bool   `json:"isVisible"`
+        Organization  string `json:"organization"`
+        BuyByDefault  bool   `json:"buyByDefault"`
+        MarginEnabled bool   `json:"marginEnabled"`
+        AutoApp       bool   `json:"autoApp"`
+
+        InvestTotals `gorm:"embedded"`
+}
+
+type Trade struct {
+        InvestOperationInternalId string `json:"-" gorm:"primaryKey"`
+        DbIdx                     int    `json:"dbIdx" gorm:"primaryKey"`
+
+        Date          DateTimeMilliOffset `json:"date"`
+        Num           string              `json:"num"`
+        Price         InvestAmount        `json:"price" gorm:"embedded;embeddedPrefix:price_"`
+        Quantity      int                 `json:"quantity"`
+        Yield         *InvestAmount       `json:"yield,omitempty" gorm:"embedded;embeddedPrefix:yield_"`
+        YieldRelative *float64            `json:"yieldRelative,omitempty"`
+}
+
+type TradesInfo struct {
+        Trades     []Trade `json:"trades" gorm:"constraint:OnDelete:CASCADE;foreignKey:InvestOperationInternalId"`
+        TradesSize int     `json:"tradesSize"`
+}
+
+type InvestChildOperation struct {
+        InvestOperationInternalId string `json:"-" gorm:"primaryKey"`
+        DbIdx                     int    `json:"dbIdx" gorm:"primaryKey"`
+
+        Currency       string       `json:"currency"`
+        Id             string       `json:"id"`
+        InstrumentType string       `json:"instrumentType"`
+        InstrumentUid  string       `json:"instrumentUid"`
+        LogoName       string       `json:"logoName"`
+        Payment        InvestAmount `json:"payment" gorm:"embedded;embeddedPrefix:payment_"`
+        ShowName       string       `json:"showName"`
+        Ticker         string       `json:"ticker"`
+        Type           string       `json:"type"`
+        Value          float64      `json:"value"`
+}
+
+type InvestOperation struct {
+        InvestAccountId string        `json:"brokerAccountId" gorm:"index"`
+        InvestAccount   InvestAccount `json:"-" gorm:"constraint:OnDelete:CASCADE"`
+
+        AssetUid                      *string                `json:"assetUid,omitempty"`
+        BestExecuted                  bool                   `json:"bestExecuted"`
+        ClassCode                     *string                `json:"classCode,omitempty"`
+        Cursor                        string                 `json:"cursor"`
+        Date                          DateTimeMilliOffset    `json:"date"`
+        Description                   string                 `json:"description"`
+        Id                            *string                `json:"id,omitempty"`
+        InstrumentType                *string                `json:"instrumentType,omitempty"`
+        InstrumentUid                 *string                `json:"instrumentUid,omitempty"`
+        InternalId                    string                 `json:"internalId" gorm:"primaryKey"`
+        IsBlockedTradeClearingAccount *bool                  `json:"isBlockedTradeClearingAccount,omitempty"`
+        Isin                          *string                `json:"isin,omitempty"`
+        LogoName                      *string                `json:"logoName,omitempty"`
+        Name                          *string                `json:"name,omitempty"`
+        Payment                       InvestAmount           `json:"payment" gorm:"embedded;embeddedPrefix:payment_"`
+        PaymentEur                    InvestAmount           `json:"paymentEur" gorm:"embedded;embeddedPrefix:payment_eur_"`
+        PaymentRub                    InvestAmount           `json:"paymentRub" gorm:"embedded;embeddedPrefix:payment_rub_"`
+        PaymentUsd                    InvestAmount           `json:"paymentUsd" gorm:"embedded;embeddedPrefix:payment_usd_"`
+        PositionUid                   *string                `json:"positionUid,omitempty"`
+        ShortDescription              *string                `json:"shortDescription,omitempty"`
+        ShowName                      *string                `json:"showName,omitempty"`
+        Status                        string                 `json:"status"`
+        TextColor                     *string                `json:"textColor,omitempty"`
+        Ticker                        *string                `json:"ticker,omitempty"`
+        Type                          string                 `json:"type"`
+        AccountId                     *string                `json:"accountId,omitempty"`
+        DoneRest                      *int                   `json:"doneRest,omitempty"`
+        Price                         *InvestAmount          `json:"price,omitempty" gorm:"embedded;embeddedPrefix:price_"`
+        Quantity                      *int                   `json:"quantity,omitempty"`
+        TradesInfo                    *TradesInfo            `json:"tradesInfo,omitempty" gorm:"embedded"`
+        ParentOperationId             *string                `json:"parentOperationId,omitempty"`
+        ChildOperations               []InvestChildOperation `json:"childOperations,omitempty" gorm:"constraint:OnDelete:CASCADE;foreignKey:InvestOperationInternalId"`
+        Commission                    *InvestAmount          `json:"commission,omitempty" gorm:"embedded;embeddedPrefix:commission_"`
+        Yield                         *InvestAmount          `json:"yield,omitempty" gorm:"embedded;embeddedPrefix:yield_"`
+        YieldRelative                 *float64               `json:"yieldRelative,omitempty"`
+        CancelReason                  *string                `json:"cancelReason,omitempty"`
+        QuantityRest                  *int                   `json:"quantityRest,omitempty"`
+        WithdrawDateTime              *DateTime              `json:"withdrawDateTime,omitempty"`
+}
+</pre>
+		
+		<pre class="file" id="file19" style="display: none">package tinkoff
+
+import (
+        "context"
+        "fmt"
+        "log/slog"
+        "time"
+
+        "github.com/jfk9w-go/based"
+        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/pkg/errors"
+        "go.uber.org/multierr"
+        "gorm.io/gorm"
+
+        "github.com/jfk9w/hoarder/internal/database"
+        "github.com/jfk9w/hoarder/internal/etl"
+        "github.com/jfk9w/hoarder/internal/util"
+        "github.com/jfk9w/hoarder/internal/util/executors"
+)
+
+type Builder struct {
+        Config Config      `validate:"required"`
+        Clock  based.Clock `validate:"required"`
+}
+
+func (b Builder) Build() (*pipeline, error) <span class="cov0" title="0">{
+        if err := based.Validate.Struct(b); err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">db := based.Lazy[*gorm.DB](
+                func(ctx context.Context) (*gorm.DB, error) </span><span class="cov0" title="0">{
+                        db, err := database.Open(b.Clock, b.Config.DB)
+                        if err != nil </span><span class="cov0" title="0">{
+                                return nil, errors.Wrap(err, "open db connection")
+                        }</span>
+
+                        <span class="cov0" title="0">if err := db.WithContext(ctx).AutoMigrate(
+                                new(User),
+                                new(Session),
+                                new(Currency),
+                                new(Account),
+                                new(Card),
+                                new(Statement),
+                                new(Category),
+                                new(SpendingCategory),
+                                new(Brand),
+                                new(Subgroup),
+                                new(Operation),
+                                new(Location),
+                                new(LoyaltyBonus),
+                                new(AdditionalInfo),
+                                new(LoyaltyPayment),
+                                new(Payment),
+                                new(Receipt),
+                                new(ReceiptItem),
+                                new(InvestOperationType),
+                                new(InvestAccount),
+                                new(InvestOperation),
+                                new(Trade),
+                                new(InvestChildOperation),
+                                new(ClientOffer),
+                                new(ClientOfferEssence),
+                                new(ClientOfferEssenceMccCode),
+                        ); err != nil </span><span class="cov0" title="0">{
+                                return nil, errors.Wrap(err, "migrate db tables")
+                        }</span>
+
+                        <span class="cov0" title="0">return db, nil</span>
+                },
+        )
+
+        <span class="cov0" title="0">sessionStorage := &amp;sessionStorage{db: db}
+        clients := make(map[string]map[string]based.Ref[Client])
+        for username, credentials := range b.Config.Users </span><span class="cov0" title="0">{
+                clients[username] = make(map[string]based.Ref[Client])
+                clients := clients[username]
+                for _, credential := range credentials </span><span class="cov0" title="0">{
+                        clients[credential.Phone] = based.Lazy[Client](
+                                func(ctx context.Context) (Client, error) </span><span class="cov0" title="0">{
+                                        return tinkoff.ClientBuilder{
+                                                Clock: b.Clock,
+                                                Credential: tinkoff.Credential{
+                                                        Phone:    credential.Phone,
+                                                        Password: credential.Password,
+                                                },
+                                                SessionStorage: sessionStorage,
+                                        }.Build(ctx)
+                                }</span>,
+                        )
+                }
+        }
+
+        <span class="cov0" title="0">return &amp;pipeline{
+                clock:           b.Clock,
+                clients:         clients,
+                db:              db,
+                batchSize:       b.Config.BatchSize,
+                overlap:         b.Config.Overlap,
+                disableReceipts: b.Config.DisableReceipts,
+        }, nil</span>
+}
+
+type pipeline struct {
+        clock           based.Clock
+        clients         map[string]map[string]based.Ref[Client]
+        db              based.Ref[*gorm.DB]
+        batchSize       int
+        overlap         time.Duration
+        disableReceipts bool
+}
+
+func (p *pipeline) Run(ctx context.Context, log *etl.Logger, username string) (errs error) <span class="cov0" title="0">{
+        clients, ok := p.clients[username]
+        if !ok </span><span class="cov0" title="0">{
+                return nil
+        }</span>
+
+        <span class="cov0" title="0">db, err := p.db(ctx)
+        if log.Error(&amp;errs, err, "failed to get db handle") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">db = db.WithContext(ctx)
+
+        if requestInputFn := etl.GetRequestInputFunc(ctx); requestInputFn != nil </span><span class="cov0" title="0">{
+                ctx = tinkoff.WithAuthorizer(ctx, &amp;authorizer{
+                        requestInputFn: requestInputFn,
+                })
+        }</span>
+
+        <span class="cov0" title="0">executor := executors.Parallel(log, "phone")
+        for phone, client := range clients </span><span class="cov0" title="0">{
+                executor.Run(phone, func(log *etl.Logger) (errs error) </span><span class="cov0" title="0">{
+                        if err := db.Clauses(etl.Upsert("phone")).
+                                Create(&amp;User{Name: username, Phone: phone}).
+                                Error; log.Error(&amp;errs, err, "failed to create user in db") </span><span class="cov0" title="0">{
+                                return
+                        }</span>
+
+                        <span class="cov0" title="0">client, err := client(ctx)
+                        if log.Error(&amp;errs, err, "failed to get client for api") </span><span class="cov0" title="0">{
+                                return
+                        }</span>
+
+                        <span class="cov0" title="0">var stack util.Stack[update]
+                        stack.Push(
+                                &amp;accounts{batchSize: p.batchSize, overlap: p.overlap, phone: phone},
+                                &amp;investOperationTypes{batchSize: p.batchSize},
+                                &amp;investAccounts{clock: p.clock, batchSize: p.batchSize, overlap: p.overlap, phone: phone},
+                        )
+
+                        for </span><span class="cov0" title="0">{
+                                update, ok := stack.Pop()
+                                if !ok </span><span class="cov0" title="0">{
+                                        break</span>
+                                }
+
+                                <span class="cov0" title="0">entity := update.entity()
+                                log := log.With(slog.String("entity", entity))
+                                updateDesc := entity
+                                for _, parentDesc := range update.parent() </span><span class="cov0" title="0">{
+                                        log = log.With(slog.String(parentDesc.key, parentDesc.value))
+                                        updateDesc = fmt.Sprintf("%s: %s %s", updateDesc, parentDesc.key, parentDesc.value)
+                                }</span>
+
+                                <span class="cov0" title="0">children, err := update.run(ctx, log, client, db)
+                                for _, err := range multierr.Errors(err) </span><span class="cov0" title="0">{
+                                        _ = multierr.AppendInto(&amp;errs, errors.Wrap(err, updateDesc))
+                                }</span>
+
+                                <span class="cov0" title="0">stack.Push(children...)</span>
+                        }
+
+                        <span class="cov0" title="0">return</span>
+                })
+        }
+
+        <span class="cov0" title="0">return executor.Wait()</span>
+}
+</pre>
+		
+		<pre class="file" id="file20" style="display: none">package tinkoff
+
+import (
+        "context"
+
+        "github.com/jfk9w-go/based"
+        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/pkg/errors"
+        "gorm.io/gorm"
+
+        "github.com/jfk9w/hoarder/internal/etl"
+)
+
+type sessionStorage struct {
+        db based.Ref[*gorm.DB]
+}
+
+func (s *sessionStorage) LoadSession(ctx context.Context, phone string) (*tinkoff.Session, error) <span class="cov0" title="0">{
+        db, err := s.db(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                return nil, errors.Wrap(err, "get db handle")
+        }</span>
+
+        <span class="cov0" title="0">db = db.WithContext(ctx)
+
+        var entity Session
+        if err := db.First(&amp;entity, phone).Error; err != nil </span><span class="cov0" title="0">{
+                if errors.Is(err, gorm.ErrRecordNotFound) </span><span class="cov0" title="0">{
+                        return nil, nil
+                }</span>
+
+                <span class="cov0" title="0">return nil, errors.Wrap(err, "get session record from db")</span>
+        }
+
+        <span class="cov0" title="0">return etl.ToViaJSON[*tinkoff.Session](entity)</span>
+}
+
+func (s *sessionStorage) UpdateSession(ctx context.Context, phone string, session *tinkoff.Session) error <span class="cov0" title="0">{
+        db, err := s.db(ctx)
+        if err != nil </span><span class="cov0" title="0">{
+                return errors.Wrap(err, "get db handle")
+        }</span>
+
+        <span class="cov0" title="0">db = db.WithContext(ctx)
+
+        if session == nil </span><span class="cov0" title="0">{
+                return errors.Wrap(db.Delete(new(Session), phone).Error, "delete tokens from db")
+        }</span>
+
+        <span class="cov0" title="0">entity, err := etl.ToViaJSON[*Session](session)
+        if err != nil </span><span class="cov0" title="0">{
+                return err
+        }</span>
+
+        <span class="cov0" title="0">entity.UserPhone = phone
+
+        if err := db.Clauses(etl.Upsert("user_phone")).Create(entity).Error; err != nil </span><span class="cov0" title="0">{
+                return errors.Wrap(err, "upsert session record")
+        }</span>
+
+        <span class="cov0" title="0">return nil</span>
+}
+</pre>
+		
+		<pre class="file" id="file21" style="display: none">package tinkoff
+
+import (
+        "context"
+        "database/sql"
+        "log/slog"
+        "time"
+
+        "github.com/AlekSi/pointer"
+        "github.com/jfk9w-go/based"
+        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/pkg/errors"
+        "gorm.io/gorm"
+
+        "github.com/jfk9w/hoarder/internal/etl"
+)
+
+type parentDesc struct {
+        key, value string
+}
+
+type update interface {
+        entity() string
+        parent() []parentDesc
+        run(ctx context.Context, log *etl.Logger, client Client, db *gorm.DB) ([]update, error)
+}
+
+var updatedAccountTypes = map[string]bool{
+        "Current": true,
+        "Credit":  true,
+        "Saving":  true,
+}
+
+type accounts struct {
+        overlap   time.Duration
+        batchSize int
+        phone     string
+}
+
+func (u *accounts) entity() string <span class="cov0" title="0">{
+        return "accounts"
+}</span>
+
+func (u *accounts) parent() []parentDesc <span class="cov0" title="0">{
+        return nil
+}</span>
+
+func (u *accounts) run(ctx context.Context, log *etl.Logger, client Client, db *gorm.DB) (updates []update, errs error) <span class="cov0" title="0">{
+        out, err := client.AccountsLightIb(ctx)
+        if log.Error(&amp;errs, err, "failed to get data from api") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">var (
+                entities []Account
+                ids      []string
+        )
+
+        for _, out := range out </span><span class="cov0" title="0">{
+                id := out.Id
+                log := log.WithDesc("accountId", id)
+
+                if accountType := out.AccountType; !updatedAccountTypes[accountType] </span><span class="cov0" title="0">{
+                        log.Debug("ignoring type", slog.String("accountType", accountType))
+                        continue</span>
+                }
+
+                <span class="cov0" title="0">entity, err := etl.ToViaJSON[Account](out)
+                if log.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">entity.UserPhone = u.phone
+
+                entities = append(entities, entity)
+                ids = append(ids, id)</span>
+        }
+
+        <span class="cov0" title="0">if errs = db.Transaction(func(tx *gorm.DB) (errs error) </span><span class="cov0" title="0">{
+                if err := tx.Clauses(etl.Upsert("id")).
+                        Create(entities).
+                        Error; log.Error(&amp;errs, err, "failed to update entities in db") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">if err := tx.Model(new(Account)).
+                        Where("user_phone = ? and id not in ?", u.phone, ids).
+                        Update("deleted", true).
+                        Error; log.Error(&amp;errs, err, "failed to mark deleted entities in db") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">return</span>
+        }); errs != nil <span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">log.Info("updated entities in db", slog.Int("count", len(ids)))
+
+        updates = make([]update, len(ids)*2)
+        for i, id := range ids </span><span class="cov0" title="0">{
+                updates[2*i] = &amp;statements{
+                        batchSize: u.batchSize,
+                        accountId: id,
+                }
+
+                updates[2*i+1] = &amp;operations{
+                        batchSize: u.batchSize,
+                        overlap:   u.overlap,
+                        accountId: id,
+                }
+        }</span>
+
+        <span class="cov0" title="0">updates = append(updates, &amp;clientOfferEssences{
+                batchSize: u.batchSize,
+                phone:     u.phone,
+        })
+
+        updates = append(updates, &amp;receipts{
+                batchSize: u.batchSize,
+                phone:     u.phone,
+        })
+
+        return</span>
+}
+
+type statements struct {
+        batchSize int
+        accountId string
+}
+
+func (u *statements) entity() string <span class="cov0" title="0">{
+        return "statements"
+}</span>
+
+func (u *statements) parent() []parentDesc <span class="cov0" title="0">{
+        return []parentDesc{
+                {"accountId", u.accountId},
+        }
+}</span>
+
+func (u *statements) run(ctx context.Context, log *etl.Logger, client Client, db *gorm.DB) (_ []update, errs error) <span class="cov0" title="0">{
+        out, err := client.Statements(ctx, &amp;tinkoff.StatementsIn{Account: u.accountId})
+        if log.Error(&amp;errs, err, "failed to get data from api") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">entities, err := etl.ToViaJSON[[]Statement](out)
+        if log.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">for i := range entities </span><span class="cov0" title="0">{
+                entities[i].AccountId = u.accountId
+        }</span>
+
+        <span class="cov0" title="0">if err := db.Clauses(etl.Upsert("id")).
+                CreateInBatches(entities, u.batchSize).
+                Error; log.Error(&amp;errs, err, "failed to update entities in db") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">log.Info("updated entities in db", slog.Int("count", len(entities)))
+        return</span>
+}
+
+type operations struct {
+        batchSize int
+        overlap   time.Duration
+        accountId string
+}
+
+func (u *operations) entity() string <span class="cov0" title="0">{
+        return "operations"
+}</span>
+
+func (u *operations) parent() []parentDesc <span class="cov0" title="0">{
+        return []parentDesc{
+                {"accountId", u.accountId},
+        }
+}</span>
+
+func (u *operations) run(ctx context.Context, log *etl.Logger, client Client, db *gorm.DB) (_ []update, errs error) <span class="cov0" title="0">{
+        var since []struct {
+                Debited bool
+                MinTime time.Time
+                MaxTime time.Time
+        }
+
+        if err := db.Model(new(Operation)).
+                Select("debiting_time is not null as debited, min(operation_time) as min_time, max(operation_time) as max_time").
+                Where("account_id = ? and status = ?", u.accountId, "OK").
+                Group("debited").
+                Order("debited").
+                Scan(&amp;since).
+                Error; log.Error(&amp;errs, err, "failed to select latest") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">start := time.Date(2010, 1, 1, 0, 0, 0, 0, time.UTC)
+        for _, row := range since </span><span class="cov0" title="0">{
+                if row.Debited </span><span class="cov0" title="0">{
+                        start = row.MaxTime
+                }</span> else<span class="cov0" title="0"> {
+                        start = row.MinTime
+                }</span>
+
+                <span class="cov0" title="0">start = start.Add(-u.overlap)
+                break</span> //nolint:all
+        }
+
+        <span class="cov0" title="0">log = log.With(slog.Time("since", start))
+
+        out, err := client.Operations(ctx, &amp;tinkoff.OperationsIn{Account: u.accountId, Start: start})
+        if log.Error(&amp;errs, err, "failed to get data from api") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">entities, err := etl.ToViaJSON[[]Operation](out)
+        if log.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">if errs = db.Transaction(func(tx *gorm.DB) (errs error) </span><span class="cov0" title="0">{
+                if err := tx.
+                        Where("account_id = ? and status = ? and debiting_time is null and operation_time &gt;= ?", u.accountId, "OK", start).
+                        Delete(new(Operation)).
+                        Error; log.Error(&amp;errs, err, "failed to delete non-debited operations") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">if err := tx.Clauses(etl.Upsert("id")).
+                        CreateInBatches(entities, u.batchSize).
+                        Error; log.Error(&amp;errs, err, "failed to update entities in db") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">return</span>
+        }); errs != nil <span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">log.Info("updated entities in db", slog.Int("count", len(entities)))
+        return</span>
+}
+
+type receipts struct {
+        batchSize int
+        phone     string
+}
+
+func (u *receipts) entity() string <span class="cov0" title="0">{
+        return "receipts"
+}</span>
+
+func (u *receipts) parent() []parentDesc <span class="cov0" title="0">{
+        return nil
+}</span>
+
+func (u *receipts) run(ctx context.Context, log *etl.Logger, client Client, db *gorm.DB) ([]update, error) <span class="cov0" title="0">{
+        it := etl.BatchIterator[int]{
+                BatchSize: u.batchSize,
+                Log:       log,
+                Key:       "offset",
+        }
+
+        return nil, it.Run(func(log *etl.Logger, offset int, batchSize int) (nextOffset *int, errs error) </span><span class="cov0" title="0">{
+                var ids []string
+                if err := db.Model(new(Operation)).
+                        Select("operations.id").
+                        Joins("inner join accounts on operations.account_id = accounts.id").
+                        Joins("left join receipts on operations.id = receipts.operation_id").
+                        Where("accounts.user_phone = ? "+
+                                "and operations.debiting_time is not null "+
+                                "and operations.has_shopping_receipt "+
+                                "and receipts.operation_id is null", u.phone).
+                        Order("operations.debiting_time asc").
+                        Limit(batchSize).
+                        Scan(&amp;ids).
+                        Error; log.Error(&amp;errs, err, "failed to select pending") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">log.Debug("selected pending", slog.Int("count", len(ids)))
+
+                for _, id := range ids </span><span class="cov0" title="0">{
+                        log := log.WithDesc("operationId", id)
+                        out, err := client.ShoppingReceipt(ctx, &amp;tinkoff.ShoppingReceiptIn{OperationId: id})
+                        if err != nil </span><span class="cov0" title="0">{
+                                if errors.Is(err, tinkoff.ErrNoDataFound) </span><span class="cov0" title="0">{
+                                        if err := db.Model(new(Operation)).
+                                                Where("id = ?", id).
+                                                Update("has_shopping_receipt", false).
+                                                Error; log.Error(&amp;errs, err, "failed to mark absent entity in db") </span><span class="cov0" title="0">{
+                                                return
+                                        }</span>
+
+                                        <span class="cov0" title="0">log.Info("marked absent entity in db")
+                                        continue</span>
+                                }
+
+                                <span class="cov0" title="0">_ = log.Error(&amp;errs, err, "failed to get data from api")
+                                return</span>
+                        }
+
+                        <span class="cov0" title="0">entity, err := etl.ToViaJSON[Receipt](out.Receipt)
+                        if log.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
+                                return
+                        }</span>
+
+                        <span class="cov0" title="0">entity.OperationId = id
+
+                        if err := db.Clauses(etl.Upsert("operation_id")).
+                                Create(&amp;entity).
+                                Error; log.Error(&amp;errs, err, "failed to update entities in db") </span><span class="cov0" title="0">{
+                                return
+                        }</span>
+
+                        <span class="cov0" title="0">log.Info("updated entity in db")</span>
+                }
+
+                <span class="cov0" title="0">if len(ids) == batchSize </span><span class="cov0" title="0">{
+                        nextOffset = pointer.To(offset + batchSize)
+                }</span>
+
+                <span class="cov0" title="0">return</span>
+        })
+}
+
+type investOperationTypes struct {
+        batchSize int
+}
+
+func (u *investOperationTypes) entity() string <span class="cov0" title="0">{
+        return "investOperationTypes"
+}</span>
+
+func (u *investOperationTypes) parent() []parentDesc <span class="cov0" title="0">{
+        return nil
+}</span>
+
+func (u *investOperationTypes) run(ctx context.Context, log *etl.Logger, client Client, db *gorm.DB) (_ []update, errs error) <span class="cov0" title="0">{
+        out, err := client.InvestOperationTypes(ctx)
+        if log.Error(&amp;errs, err, "failed to get data from api") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">var (
+                uniqueIds = make(map[string]bool)
+                entities  []InvestOperationType
+                ids       []string
+        )
+
+        for _, out := range out.OperationsTypes </span><span class="cov0" title="0">{
+                id := out.OperationType
+                log := log.WithDesc("operationType", id)
+
+                if uniqueIds[id] </span><span class="cov0" title="0">{
+                        log.Debug("skipping duplicate")
+                        continue</span>
+                }
+
+                <span class="cov0" title="0">entity, err := etl.ToViaJSON[InvestOperationType](out)
+                if log.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">uniqueIds[id] = true
+                entities = append(entities, entity)
+                ids = append(ids, id)</span>
+        }
+
+        <span class="cov0" title="0">if errs = db.Transaction(func(tx *gorm.DB) (errs error) </span><span class="cov0" title="0">{
+                if err := tx.Clauses(etl.Upsert("operation_type")).
+                        CreateInBatches(entities, u.batchSize).
+                        Error; log.Error(&amp;errs, err, "failed to update entities in db") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">if err := tx.Model(new(InvestOperationType)).
+                        Where("operation_type not in ?", ids).
+                        Update("deleted", true).
+                        Error; log.Error(&amp;errs, err, "failed to mark deleted entities in db") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">return</span>
+        }); errs != nil <span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">log.Info("updated entities in db", slog.Int("count", len(entities)))
+        return</span>
+}
+
+type clientOfferEssences struct {
+        batchSize int
+        phone     string
+}
+
+func (u *clientOfferEssences) entity() string <span class="cov0" title="0">{
+        return "clientOfferEssences"
+}</span>
+
+func (u *clientOfferEssences) parent() []parentDesc <span class="cov0" title="0">{
+        return nil
+}</span>
+
+func (u *clientOfferEssences) run(ctx context.Context, log *etl.Logger, client Client, db *gorm.DB) (_ []update, errs error) <span class="cov0" title="0">{
+        out, err := client.ClientOfferEssences(ctx)
+        if log.Error(&amp;errs, err, "failed to get data from api") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">entities, err := etl.ToViaJSON[[]ClientOffer](out)
+        if log.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">for i := range out </span><span class="cov0" title="0">{
+                entity := &amp;entities[i]
+                entity.UserPhone = u.phone
+                for _, accountId := range out[i].AccountIds </span><span class="cov0" title="0">{
+                        entity.Accounts = append(entity.Accounts, ClientOfferAccount{AccountId: accountId})
+                        for j := range out[i].Essences </span><span class="cov0" title="0">{
+                                entity := &amp;entity.Essences[j]
+                                switch entity.ExternalCode </span>{
+                                case "CATEGORY":<span class="cov0" title="0">
+                                        entity.SpendingCategoryId = pointer.To(entity.ExternalId)</span>
+                                case "BRAND":<span class="cov0" title="0">
+                                        entity.BrandId = pointer.To(entity.ExternalId)</span>
+                                }
+
+                                <span class="cov0" title="0">for _, mccCode := range out[i].Essences[j].MccCodes </span><span class="cov0" title="0">{
+                                        entity.MccCodes = append(entity.MccCodes, ClientOfferEssenceMccCode{
+                                                MccCode: mccCode,
+                                        })
+                                }</span>
+                        }
+                }
+        }
+
+        <span class="cov0" title="0">if err := db.Clauses(etl.Upsert("id")).
+                CreateInBatches(entities, u.batchSize).
+                Error; log.Error(&amp;errs, err, "failed to update entities in db") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">log.Info("updated entities in db", slog.Int("count", len(entities)))
+        return</span>
+}
+
+type investAccounts struct {
+        clock     based.Clock
+        batchSize int
+        overlap   time.Duration
+        phone     string
+}
+
+func (u *investAccounts) entity() string <span class="cov0" title="0">{
+        return "investAccounts"
+}</span>
+
+func (u *investAccounts) parent() []parentDesc <span class="cov0" title="0">{
+        return nil
+}</span>
+
+func (u *investAccounts) run(ctx context.Context, log *etl.Logger, client Client, db *gorm.DB) (updates []update, errs error) <span class="cov0" title="0">{
+        out, err := client.InvestAccounts(ctx, &amp;tinkoff.InvestAccountsIn{Currency: "RUB"})
+        if log.Error(&amp;errs, err, "failed to get data from api") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">entities, err := etl.ToViaJSON[[]InvestAccount](out.Accounts.List)
+        if log.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">var ids []string
+        for i := range entities </span><span class="cov0" title="0">{
+                entity := &amp;entities[i]
+                entity.UserPhone = u.phone
+                ids = append(ids, entity.Id)
+        }</span>
+
+        <span class="cov0" title="0">if errs = db.Transaction(func(tx *gorm.DB) (errs error) </span><span class="cov0" title="0">{
+                if err := tx.Clauses(etl.Upsert("id")).
+                        Create(entities).
+                        Error; log.Error(&amp;errs, err, "failed to update entities in db") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">if err := tx.Model(new(InvestAccount)).
+                        Where("user_phone = ? and id not in ?", u.phone, ids).
+                        Update("deleted", true).
+                        Error; log.Error(&amp;errs, err, "failed to mark deleted entities in db") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">return</span>
+        }); errs != nil <span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">log.Info("updated entities in db", slog.Int("count", len(ids)))
+
+        updates = make([]update, len(ids))
+        for i, id := range ids </span><span class="cov0" title="0">{
+                updates[i] = &amp;investOperations{
+                        clock:     u.clock,
+                        batchSize: u.batchSize,
+                        overlap:   u.overlap,
+                        accountId: id,
+                }
+        }</span>
+
+        <span class="cov0" title="0">return</span>
+}
+
+type investOperations struct {
+        clock     based.Clock
+        batchSize int
+        overlap   time.Duration
+        accountId string
+}
+
+func (u *investOperations) entity() string <span class="cov0" title="0">{
+        return "investOperations"
+}</span>
+
+func (u *investOperations) parent() []parentDesc <span class="cov0" title="0">{
+        return []parentDesc{
+                {"investAccountId", u.accountId},
+        }
+}</span>
+
+func (u *investOperations) run(ctx context.Context, log *etl.Logger, client Client, db *gorm.DB) (_ []update, errs error) <span class="cov0" title="0">{
+        var latestDate sql.NullTime
+        if errs = db.Transaction(func(tx *gorm.DB) (errs error) </span><span class="cov0" title="0">{
+                if err := db.Model(new(InvestOperation)).
+                        Select("date").
+                        Where("invest_account_id = ?", u.accountId).
+                        Order("date desc").
+                        Limit(1).
+                        Scan(&amp;latestDate).
+                        Error; log.Error(&amp;errs, err, "failed to select latest date") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">return</span>
+        }); errs != nil <span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">dateFrom := time.Date(2015, 1, 1, 0, 0, 0, 0, time.UTC)
+        if latestDate.Valid </span><span class="cov0" title="0">{
+                dateFrom = latestDate.Time.Add(-u.overlap)
+        }</span>
+
+        <span class="cov0" title="0">it := etl.BatchIterator[string]{
+                BatchSize: u.batchSize,
+                Log:       log,
+                Key:       "cursor",
+        }
+
+        return nil, it.Run(func(log *etl.Logger, cursor string, batchSize int) (nextCursor *string, errs error) </span><span class="cov0" title="0">{
+                in := &amp;tinkoff.InvestOperationsIn{
+                        From:               dateFrom,
+                        To:                 u.clock.Now(),
+                        BrokerAccountId:    u.accountId,
+                        OvernightsDisabled: pointer.To(false),
+                        Limit:              batchSize,
+                        Cursor:             cursor,
+                }
+
+                out, err := client.InvestOperations(ctx, in)
+                if log.Error(&amp;errs, err, "failed to get data from api") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">entities, err := etl.ToViaJSON[[]InvestOperation](out.Items)
+                if log.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">for i := range entities </span><span class="cov0" title="0">{
+                        entities[i].InvestAccountId = u.accountId
+                }</span>
+
+                <span class="cov0" title="0">if err := db.Clauses(etl.Upsert("internal_id")).
+                        Create(entities).
+                        Error; log.Error(&amp;errs, err, "failed to update entities in db") </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">if out.HasNext </span><span class="cov0" title="0">{
+                        nextCursor = pointer.To(out.NextCursor)
+                }</span>
+
+                <span class="cov0" title="0">log.Info("updated entities in db", slog.Int("count", len(entities)))
+
+                return</span>
+        })
+}
+</pre>
+		
+		<pre class="file" id="file22" style="display: none">package etl
+
+import (
+        "context"
+        "time"
+
+        "gorm.io/gorm/clause"
+)
+
+func Upsert(columns ...string) clause.OnConflict <span class="cov0" title="0">{
+        onConflict := clause.OnConflict{
+                UpdateAll: true,
+        }
+
+        for _, column := range columns </span><span class="cov0" title="0">{
+                onConflict.Columns = append(onConflict.Columns, clause.Column{Name: column})
+        }</span>
+
+        <span class="cov0" title="0">return onConflict</span>
+}
+
+func WithTimeout(ctx context.Context, timeout time.Duration, fn func(ctx context.Context)) <span class="cov0" title="0">{
+        ctx, cancel := context.WithTimeout(ctx, timeout)
+        defer cancel()
+        fn(ctx)
+}</span>
+</pre>
+		
+		<pre class="file" id="file23" style="display: none">package schedule
+
+import (
+        "context"
+        "log/slog"
+        "time"
+
+        "github.com/jfk9w-go/based"
+
+        "github.com/jfk9w/hoarder/internal/util/executors"
+)
+
+type Pipelines interface {
+        Run(ctx context.Context, log *slog.Logger, username string) error
+}
+
+type Config struct {
+        Users    []string      `yaml:"users" doc:"Пользователи, для которых данные нужно синхронизировать в фоновом режиме."`
+        Interval time.Duration `yaml:"interval,omitempty" default:"30m" doc:"Интервал синхронизации."`
+}
+
+type Builder struct {
+        Config    Config       `validate:"required"`
+        Pipelines Pipelines    `validate:"required"`
+        Log       *slog.Logger `validate:"required"`
+}
+
+func (b Builder) Run(ctx context.Context) (*handler, error) <span class="cov0" title="0">{
+        if err := based.Validate.Struct(b); err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">h := &amp;handler{
+                interval:  b.Config.Interval,
+                users:     b.Config.Users,
+                pipelines: b.Pipelines,
+                log:       b.Log,
+        }
+
+        h.looper = based.Go(ctx, h.loop)
+
+        return h, nil</span>
+}
+
+type handler struct {
+        interval  time.Duration
+        users     []string
+        pipelines Pipelines
+        log       *slog.Logger
+        looper    based.Goroutine
+}
+
+func (h *handler) loop(ctx context.Context) <span class="cov0" title="0">{
+        ticker := time.NewTicker(h.interval)
+        defer ticker.Stop()
+
+        for </span><span class="cov0" title="0">{
+                executor := executors.Parallel(h.log, "username")
+                for _, username := range h.users </span><span class="cov0" title="0">{
+                        executor.Run(username, func(log *slog.Logger) error </span><span class="cov0" title="0">{
+                                log.Debug("pipelines started")
+                                if err := h.pipelines.Run(ctx, log, username); err != nil </span><span class="cov0" title="0">{
+                                        log.Error("pipelines failed")
+                                        return err
+                                }</span>
+
+                                <span class="cov0" title="0">log.Info("pipelines completed")
+                                return nil</span>
+                        })
+                }
+
+                <span class="cov0" title="0">_ = executor.Wait()
+
+                select </span>{
+                case &lt;-ticker.C:<span class="cov0" title="0">
+                        continue</span>
+                case &lt;-ctx.Done():<span class="cov0" title="0">
+                        return</span>
+                }
+        }
+}
+
+func (h *handler) Stop() <span class="cov0" title="0">{
+        h.looper.Cancel()
+        _ = h.looper.Join(context.Background())
+}</span>
+</pre>
+		
+		<pre class="file" id="file24" style="display: none">package stdin
+
+import (
+        "bufio"
+        "context"
+        "fmt"
+        "log/slog"
+        "os"
+        "strings"
+
+        "github.com/jfk9w-go/based"
+        "github.com/pkg/errors"
+        "go.uber.org/multierr"
+
+        "github.com/jfk9w/hoarder/internal/etl"
+)
+
+type Pipelines interface {
+        Run(ctx context.Context, log *slog.Logger, username string) error
+}
+
+type Builder struct {
+        Pipelines Pipelines    `validate:"required"`
+        Log       *slog.Logger `validate:"required"`
+}
+
+func (b Builder) Run(ctx context.Context) (*handler, error) <span class="cov0" title="0">{
+        if err := based.Validate.Struct(b); err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">h := &amp;handler{
+                pipelines: b.Pipelines,
+                log:       b.Log,
+        }
+
+        h.looper = based.Go(ctx, h.loop)
+
+        return h, nil</span>
+}
+
+type handler struct {
+        pipelines Pipelines
+        log       *slog.Logger
+        mu        based.RWMutex
+        looper    based.Goroutine
+}
+
+func (h *handler) loop(ctx context.Context) <span class="cov0" title="0">{
+        for </span><span class="cov0" title="0">{
+                fmt.Printf("Enter username: ")
+                username, ok := scan()
+                if !ok </span><span class="cov0" title="0">{
+                        return
+                }</span>
+
+                <span class="cov0" title="0">log := h.log.With(slog.String("username", username))
+                ctx := etl.WithRequestInputFunc(ctx, h.requestInput)
+                reply := "✔ OK"
+                if err := h.pipelines.Run(ctx, log, username); err != nil </span><span class="cov0" title="0">{
+                        var b strings.Builder
+                        for _, err := range multierr.Errors(err) </span><span class="cov0" title="0">{
+                                b.WriteString("✘ ")
+                                b.WriteString(err.Error())
+                                b.WriteRune('\n')
+                        }</span>
+
+                        <span class="cov0" title="0">reply = strings.Trim(b.String(), "\n")</span>
+                }
+
+                <span class="cov0" title="0">fmt.Println(reply)</span>
+        }
+}
+
+func (h *handler) requestInput(ctx context.Context, text string) (string, error) <span class="cov0" title="0">{
+        ctx, cancel := h.mu.Lock(ctx)
+        defer cancel()
+        if err := ctx.Err(); err != nil </span><span class="cov0" title="0">{
+                return "", err
+        }</span>
+
+        <span class="cov0" title="0">fmt.Printf("%s ", text)
+        reply, ok := scan()
+        if !ok </span><span class="cov0" title="0">{
+                return "", errors.New("interrupted")
+        }</span>
+
+        <span class="cov0" title="0">return reply, nil</span>
+}
+
+func (h *handler) Stop() <span class="cov0" title="0">{
+        h.looper.Cancel()
+        _ = h.looper.Join(context.Background())
+}</span>
+
+func scan() (string, bool) <span class="cov0" title="0">{
+        scanner := bufio.NewScanner(os.Stdin)
+        if ok := scanner.Scan(); !ok </span><span class="cov0" title="0">{
+                return "", false
+        }</span>
+
+        <span class="cov0" title="0">return scanner.Text(), true</span>
+}
+</pre>
+		
+		<pre class="file" id="file25" style="display: none">package xmpp
+
+import (
+        "context"
+        "fmt"
+        "log/slog"
+        "strings"
+        "sync"
+        "time"
+
+        "github.com/jfk9w-go/based"
+        "github.com/pkg/errors"
+        "go.uber.org/multierr"
+        "gosrc.io/xmpp"
+        "gosrc.io/xmpp/stanza"
+
+        "github.com/jfk9w/hoarder/internal/convo"
+        "github.com/jfk9w/hoarder/internal/etl"
+        "github.com/jfk9w/hoarder/internal/util"
+)
+
+const (
+        presenceInterval = time.Minute
+        stateInterval    = 5 * time.Second
+)
+
+type Pipelines interface {
+        Run(ctx context.Context, log *slog.Logger, username string) error
+}
+
+type Config struct {
+        Jid      string            `yaml:"jid" doc:"Jabber ID для бота."`
+        Password string            `yaml:"password" doc:"Пароль для бота."`
+        Users    map[string]string `yaml:"users" doc:"Маппинг JID в имя пользователя, используемое в пайплайнах."`
+}
+
+type Asker = convo.Asker[string, string]
+
+type Builder struct {
+        Config    Config       `validate:"required"`
+        Pipelines Pipelines    `validate:"required"`
+        Log       *slog.Logger `validate:"required"`
+}
+
+func (b Builder) Run(ctx context.Context) (*Handler, error) <span class="cov0" title="0">{
+        if err := based.Validate.Struct(b); err != nil </span><span class="cov0" title="0">{
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">users := make(map[string]user, len(b.Config.Users))
+        for jid, name := range b.Config.Users </span><span class="cov0" title="0">{
+                users[jid] = user{
+                        name: name,
+                        mu:   new(based.RWMutex),
+                }
+        }</span>
+
+        <span class="cov0" title="0">h := &amp;Handler{
+                config: xmpp.Config{
+                        Jid:        b.Config.Jid,
+                        Credential: xmpp.Password(b.Config.Password),
+                },
+                users:     users,
+                questions: convo.NewQuestions[string, string](),
+                pipelines: b.Pipelines,
+                log:       b.Log,
+        }
+
+        h.ctx, h.cancel = context.WithCancel(ctx)
+
+        if err := h.start(); err != nil </span><span class="cov0" title="0">{
+                h.cancel()
+                return nil, err
+        }</span>
+
+        <span class="cov0" title="0">return h, nil</span>
+}
+
+type user struct {
+        name string
+        mu   *based.RWMutex
+}
+
+type Handler struct {
+        config    xmpp.Config
+        users     map[string]user
+        questions convo.Questions[string, string]
+        pipelines Pipelines
+        log       *slog.Logger
+
+        ctx    context.Context
+        cancel func()
+        work   sync.WaitGroup
+
+        cm *xmpp.StreamManager
+}
+
+func (h *Handler) start() error <span class="cov0" title="0">{
+        router := xmpp.NewRouter()
+        router.HandleFunc("message", h.handleMessage)
+
+        client, err := xmpp.NewClient(&amp;h.config, router, h.handleError)
+        if err != nil </span><span class="cov0" title="0">{
+                return errors.Wrap(err, "create client")
+        }</span>
+
+        <span class="cov0" title="0">h.cm = xmpp.NewStreamManager(client, h.onConnect)
+        go func() </span><span class="cov0" title="0">{
+                if err := h.cm.Run(); err != nil </span><span class="cov0" title="0">{
+                        h.log.Error("finished stream manager", util.Error(err))
+                        return
+                }</span>
+
+                <span class="cov0" title="0">h.log.Debug("finished stream manager")</span>
+        }()
+
+        <span class="cov0" title="0">h.log.Debug("started")
+
+        return nil</span>
+}
+
+func (h *Handler) onConnect(sender xmpp.Sender) <span class="cov0" title="0">{
+        h.work.Add(1)
+        go func() </span><span class="cov0" title="0">{
+                defer h.work.Done()
+                ticker := time.NewTicker(presenceInterval)
+                defer ticker.Stop()
+                for </span><span class="cov0" title="0">{
+                        h.sendPresence(sender, stanza.PresenceShowChat)
+                        select </span>{
+                        case &lt;-h.ctx.Done():<span class="cov0" title="0">
+                                h.sendPresence(sender, stanza.PresenceShowXA)
+                                return</span>
+                        case &lt;-ticker.C:<span class="cov0" title="0">
+                                continue</span>
+                        }
+                }
+        }()
+}
+
+func (h *Handler) handleError(err error) <span class="cov0" title="0">{
+        h.log.Error("client error", util.Error(err))
+}</span>
+
+func (h *Handler) handleMessage(sender xmpp.Sender, packet stanza.Packet) <span class="cov0" title="0">{
+        select </span>{
+        case &lt;-h.ctx.Done():<span class="cov0" title="0">
+                return</span>
+        default:<span class="cov0" title="0"></span>
+        }
+
+        <span class="cov0" title="0">h.work.Add(1)
+        defer h.work.Done()
+
+        msg, ok := packet.(stanza.Message)
+        if !ok || msg.Body == "" </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">var user *user
+        for jid, entry := range h.users </span><span class="cov0" title="0">{
+                if strings.HasPrefix(msg.From, jid) </span><span class="cov0" title="0">{
+                        user = &amp;entry
+                        break</span>
+                }
+        }
+
+        <span class="cov0" title="0">if user == nil </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">log := h.log.With(slog.String("username", user.name))
+        log.Debug("received message", slog.String("text", msg.Body))
+
+        ctx, cancel := context.WithCancel(h.ctx)
+        defer cancel()
+
+        err := h.questions.Answer(ctx, msg.From, msg.Body)
+        switch </span>{
+        case err == nil:<span class="cov0" title="0">
+                return</span>
+
+        case errors.Is(err, convo.ErrNoQuestions):<span class="cov0" title="0">
+                h.displayComposing(ctx, sender, msg.From)
+                ctx := etl.WithRequestInputFunc(ctx, h.requestInputFunc(sender, msg.From, user.mu))
+                reply := "✅"
+                if err := h.pipelines.Run(ctx, log, user.name); err != nil </span><span class="cov0" title="0">{
+                        var b strings.Builder
+                        for _, err := range multierr.Errors(err) </span><span class="cov0" title="0">{
+                                b.WriteString("❌ ")
+                                b.WriteString(err.Error())
+                                b.WriteRune('\n')
+                        }</span>
+
+                        <span class="cov0" title="0">reply = strings.Trim(b.String(), "\n")</span>
+                }
+
+                <span class="cov0" title="0">_ = h.sendMessage(sender, msg.From, reply)</span>
+
+        default:<span class="cov0" title="0">
+                _ = h.sendMessage(sender, msg.From, err.Error())</span>
+        }
+}
+
+func (h *Handler) displayComposing(ctx context.Context, sender xmpp.Sender, to string) <span class="cov0" title="0">{
+        h.work.Add(1)
+        go func() </span><span class="cov0" title="0">{
+                defer h.work.Done()
+                ticker := time.NewTicker(stateInterval)
+                defer ticker.Stop()
+                for </span><span class="cov0" title="0">{
+                        h.sendState(sender, to, stanza.StateComposing{})
+                        select </span>{
+                        case &lt;-ctx.Done():<span class="cov0" title="0">
+                                h.sendState(sender, to, stanza.StateInactive{})
+                                return</span>
+                        case &lt;-ticker.C:<span class="cov0" title="0">
+                                continue</span>
+                        }
+                }
+        }()
+}
+
+func (h *Handler) requestInputFunc(sender xmpp.Sender, to string, mu *based.RWMutex) etl.RequestInputFunc <span class="cov0" title="0">{
+        return func(ctx context.Context, text string) (string, error) </span><span class="cov0" title="0">{
+                ctx, cancel := mu.Lock(ctx)
+                defer cancel()
+                if ctx.Err() != nil </span><span class="cov0" title="0">{
+                        return "", ctx.Err()
+                }</span>
+
+                <span class="cov0" title="0">return h.questions.Ask(ctx, to, func(ctx context.Context, key string) error </span><span class="cov0" title="0">{
+                        return h.sendMessage(sender, to, text)
+                }</span>)
+        }
+}
+
+func (h *Handler) sendPresence(sender xmpp.Sender, show stanza.PresenceShow) <span class="cov0" title="0">{
+        log := h.log.With(slog.String("show", string(show)))
+        for to := range h.users </span><span class="cov0" title="0">{
+                log := log.With(slog.String("to", to))
+                presence := stanza.NewPresence(stanza.Attrs{From: h.config.Jid, To: to})
+                presence.Show = show
+
+                if err := sender.Send(presence); err != nil </span><span class="cov0" title="0">{
+                        log.Error("failed to send presence", util.Error(err))
+                        continue</span>
+                }
+
+                <span class="cov0" title="0">log.Debug("sent presence")</span>
+        }
+}
+
+func (h *Handler) sendState(sender xmpp.Sender, to string, state stanza.MsgExtension) <span class="cov0" title="0">{
+        log := h.log.With(slog.String("to", to), slog.String("state", fmt.Sprintf("%T", state)))
+        message := stanza.NewMessage(stanza.Attrs{From: h.config.Jid, To: to})
+        message.Extensions = append(message.Extensions, state)
+
+        if err := sender.Send(message); err != nil </span><span class="cov0" title="0">{
+                h.log.Error("failed to send state", util.Error(err))
+                return
+        }</span>
+
+        <span class="cov0" title="0">log.Debug("sent state")</span>
+}
+
+func (h *Handler) sendMessage(sender xmpp.Sender, to string, text string) error <span class="cov0" title="0">{
+        log := h.log.With(slog.String("to", to), slog.String("text", text))
+        message := stanza.NewMessage(stanza.Attrs{From: h.config.Jid, To: to})
+        message.Body = text
+
+        if err := sender.Send(message); err != nil </span><span class="cov0" title="0">{
+                log.Error("failed to send message", util.Error(err))
+                return errors.New("failed to send message")
+        }</span>
+
+        <span class="cov0" title="0">log.Debug("sent message")
+        return nil</span>
+}
+
+func (h *Handler) Stop() <span class="cov0" title="0">{
+        h.cancel()
+        h.work.Wait()
+        h.cm.Stop()
+        h.log.Debug("stopped")
+}</span>
+</pre>
+		
+		<pre class="file" id="file26" style="display: none">package log
+
+import (
+        "log/slog"
+        "os"
+)
+
+type Encoding string
+
+const (
+        Text Encoding = "text"
+        JSON Encoding = "json"
+)
+
+func (Encoding) SchemaEnum() any <span class="cov0" title="0">{
+        return []Encoding{
+                Text,
+                JSON,
+        }
+}</span>
+
+type Config struct {
+        Level     slog.Level `yaml:"level,omitempty" default:"INFO" doc:"Уровень логирования." enum:"DEBUG,INFO,WARN,ERROR"`
+        Encoding  Encoding   `yaml:"encoding,omitempty" default:"text" doc:"Формат логирования."`
+        AddSource bool       `yaml:"addSource,omitempty" doc:"Добавлять ли номера строк в логи."`
+}
+
+func Get(cfg Config) *slog.Logger <span class="cov0" title="0">{
+        opts := &amp;slog.HandlerOptions{
+                AddSource: cfg.AddSource,
+                Level:     cfg.Level,
+        }
+
+        var handler slog.Handler
+        switch cfg.Encoding </span>{
+        case JSON:<span class="cov0" title="0">
+                handler = slog.NewJSONHandler(os.Stderr, opts)</span>
+        default:<span class="cov0" title="0">
+                handler = slog.NewTextHandler(os.Stderr, opts)</span>
+        }
+
+        <span class="cov0" title="0">return slog.New(handler)</span>
+}
+</pre>
+		
+		<pre class="file" id="file27" style="display: none">package executors
+
+import (
+        "log/slog"
+        "sync"
+
+        "github.com/pkg/errors"
+
+        "go.uber.org/multierr"
+)
+
+type parallel[L Logger[L]] struct {
+        log   L
+        split string
+        err   error
+        mu    sync.Mutex
+        wg    sync.WaitGroup
+}
+
+func Parallel[L Logger[L]](log L, split string) *parallel[L] <span class="cov0" title="0">{
+        return &amp;parallel[L]{
+                log:   log,
+                split: split,
+        }
+}</span>
+
+func (e *parallel[L]) Run(key string, fn func(log L) error) <span class="cov0" title="0">{
+        e.wg.Add(1)
+        go func() </span><span class="cov0" title="0">{
+                defer e.wg.Done()
+                log := e.log.With(slog.String(e.split, key))
+                err := fn(log)
+                e.mu.Lock()
+                defer e.mu.Unlock()
+                for _, err := range multierr.Errors(err) </span><span class="cov0" title="0">{
+                        _ = multierr.AppendInto(&amp;e.err, errors.Wrap(err, key))
+                }</span>
+        }()
+}
+
+func (e *parallel[L]) Wait() error <span class="cov0" title="0">{
+        e.wg.Wait()
+        return e.err
+}</span>
+</pre>
+		
+		<pre class="file" id="file28" style="display: none">package util
+
+import "log/slog"
+
+func Error(err error) slog.Attr <span class="cov0" title="0">{
+        return slog.String("error", err.Error())
+}</span>
+</pre>
+		
+		<pre class="file" id="file29" style="display: none">package util
+
+import "sync"
+
+type MultiMutex[K comparable] struct {
+        keyed  map[K]*sync.Mutex
+        global sync.RWMutex
+}
+
+func (m *MultiMutex[K]) TryLock(key K) (func(), bool) <span class="cov0" title="0">{
+        mu := m.get(key)
+        if ok := mu.TryLock(); !ok </span><span class="cov0" title="0">{
+                return nil, false
+        }</span>
+
+        <span class="cov0" title="0">return mu.Unlock, true</span>
+}
+
+func (m *MultiMutex[K]) get(key K) *sync.Mutex <span class="cov0" title="0">{
+        var (
+                mu *sync.Mutex
+                ok bool
+        )
+
+        m.global.RLock()
+        if m.keyed != nil </span><span class="cov0" title="0">{
+                mu, ok = m.keyed[key]
+        }</span>
+
+        <span class="cov0" title="0">m.global.RUnlock()
+        if ok </span><span class="cov0" title="0">{
+                return mu
+        }</span>
+
+        <span class="cov0" title="0">m.global.Lock()
+        defer m.global.Unlock()
+        if m.keyed == nil </span><span class="cov0" title="0">{
+                m.keyed = make(map[K]*sync.Mutex)
+        }</span> else<span class="cov0" title="0"> if mu, ok = m.keyed[key]; ok </span><span class="cov0" title="0">{
+                return mu
+        }</span>
+
+        <span class="cov0" title="0">mu = new(sync.Mutex)
+        m.keyed[key] = mu
+        return mu</span>
+}
+</pre>
+		
+		<pre class="file" id="file30" style="display: none">package util
+
+type Stack[T any] struct {
+        top    *stackNode[T]
+        length int
+}
+
+type stackNode[T any] struct {
+        value T
+        prev  *stackNode[T]
+}
+
+func (s *Stack[T]) Pop() (T, bool) <span class="cov0" title="0">{
+        if s.length == 0 || s.top == nil </span><span class="cov0" title="0">{
+                var zero T
+                return zero, false
+        }</span>
+
+        <span class="cov0" title="0">value := s.top.value
+        s.top = s.top.prev
+        s.length--
+
+        return value, true</span>
+}
+
+func (s *Stack[T]) Push(values ...T) <span class="cov0" title="0">{
+        for i := len(values) - 1; i &gt;= 0; i-- </span><span class="cov0" title="0">{
+                value := values[i]
+                s.length++
+                s.top = &amp;stackNode[T]{
+                        value: value,
+                        prev:  s.top,
+                }
+        }</span>
+}
+</pre>
 		
 		</div>
 	</body>
