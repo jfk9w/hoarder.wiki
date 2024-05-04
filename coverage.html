@@ -136376,6 +136376,10 @@ func (l Accounts) Load(ctx jobs.Context, client Client, db database.DB) (ls []In
                 return
         }</span>
 
+        <span class="cov0" title="0">if len(out) == 0 </span><span class="cov0" title="0">{
+                return
+        }</span>
+
         <span class="cov0" title="0">var (
                 entities []Account
                 ids      []string
@@ -136457,6 +136461,10 @@ func (l ClientOffers) Load(ctx jobs.Context, client Client, db database.DB) (ls 
                 return
         }</span>
 
+        <span class="cov0" title="0">if len(out) == 0 </span><span class="cov0" title="0">{
+                return
+        }</span>
+
         <span class="cov0" title="0">entities, err := database.ToViaJSON[[]ClientOffer](out)
         if ctx.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
                 return
@@ -136525,6 +136533,10 @@ func (l InvestAccounts) Load(ctx jobs.Context, client Client, db database.DB) (l
                 return
         }</span>
 
+        <span class="cov0" title="0">if len(out.Accounts.List) == 0 </span><span class="cov0" title="0">{
+                return
+        }</span>
+
         <span class="cov0" title="0">entities, err := database.ToViaJSON[[]InvestAccount](out.Accounts.List)
         if ctx.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
                 return
@@ -136588,6 +136600,10 @@ func (l InvestOperationTypes) TableName() string <span class="cov0" title="0">{
 func (l InvestOperationTypes) Load(ctx jobs.Context, client Client, db database.DB) (ls []Interface, errs error) <span class="cov0" title="0">{
         out, err := client.InvestOperationTypes(ctx)
         if ctx.Error(&amp;errs, err, "failed to get data from api") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">if len(out.OperationsTypes) == 0 </span><span class="cov0" title="0">{
                 return
         }</span>
 
@@ -136716,6 +136732,10 @@ func (l investOperationsBatch) load(ctx jobs.Context, cursor string, limit int) 
                 return
         }</span>
 
+        <span class="cov0" title="0">if len(out.Items) == 0 </span><span class="cov0" title="0">{
+                return
+        }</span>
+
         <span class="cov0" title="0">entities, err := database.ToViaJSON[[]InvestOperation](out.Items)
         if ctx.Error(&amp;errs, err, "entity conversion failed") </span><span class="cov0" title="0">{
                 return
@@ -136799,6 +136819,10 @@ func (l operations) Load(ctx jobs.Context, client Client, db database.DB) (ls []
 
         out, err := client.Operations(ctx, &amp;tinkoff.OperationsIn{Account: l.accountId, Start: start})
         if ctx.Error(&amp;errs, err, "failed to get data from api") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">if len(out) == 0 </span><span class="cov0" title="0">{
                 return
         }</span>
 
@@ -136955,6 +136979,10 @@ func (l statements) Load(ctx jobs.Context, client Client, db database.DB) (ls []
 
         out, err := client.Statements(ctx, &amp;tinkoff.StatementsIn{Account: l.accountId})
         if ctx.Error(&amp;errs, err, "failed to get data from api") </span><span class="cov0" title="0">{
+                return
+        }</span>
+
+        <span class="cov0" title="0">if len(out) == 0 </span><span class="cov0" title="0">{
                 return
         }</span>
 
