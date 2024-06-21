@@ -241,15 +241,36 @@ type Config struct {
                 Values bool `yaml:"values,omitempty" doc:"Вывод значений конфигурации по умолчанию в JSON."`
         } `yaml:"dump,omitempty" doc:"Вывод параметров конфигурации в стандартный поток вывода.\n\nПредназначены для использования как CLI-параметры."`
 
-        Log     logs.Config     `yaml:"log,omitempty" doc:"Настройки логирования для библиотеки slog."`
-        Firefly *firefly.Config `yaml:"firefly,omitempty" doc:"Настройки подключения к Firefly III."`
+        Log logs.Config `yaml:"log,omitempty" doc:"Настройки логирования для библиотеки slog."`
 
-        Schedule *schedule.Config `yaml:"schedule,omitempty" doc:"Настройки фоновой синхронизации."`
-        Stdin    bool             `yaml:"stdin,omitempty" doc:"Включение интерактивной командной строки."`
-        XMPP     *xmpp.Config     `yaml:"xmpp,omitempty" doc:"Настройки XMPP-триггера."`
+        Firefly *struct {
+                firefly.Config `yaml:",inline"`
+                Enabled        bool `yaml:"enabled,omitempty" doc:"Включить синхронизацию с Firefly III."`
+        } `yaml:"firefly,omitempty" doc:"Настройки подключения к Firefly III."`
 
-        LKDR    *lkdr.Config    `yaml:"lkdr,omitempty" doc:"Настройка пайплана для сервиса ФНС \"Мои чеки онлайн\"."`
-        Tinkoff *tinkoff.Config `yaml:"tinkoff,omitempty" doc:"Настройка пайплайна для онлайн-банка \"Тинькофф\"."`
+        Schedule *struct {
+                schedule.Config
+                Enabled bool `yaml:"enabled,omitempty" doc:"Включить фоновую синхронизацию."`
+        } `yaml:"schedule,omitempty" doc:"Настройки фоновой синхронизации."`
+
+        Stdin *struct {
+                Enabled bool `yaml:"enabled,omitempty" doc:"Включение интерактивной командной строки."`
+        } `yaml:"stdin,omitempty" doc:"Настройки управления через интерактивную командную строку."`
+
+        XMPP *struct {
+                xmpp.Config `yaml:",inline"`
+                Enabled     bool `yaml:"enabled,omitempty" doc:"Включение XMPP-триггера."`
+        } `yaml:"xmpp,omitempty" doc:"Настройки XMPP-триггера."`
+
+        LKDR *struct {
+                lkdr.Config `yaml:",inline"`
+                Enabled     bool `yaml:"enabled,omitempty" doc:"Включает загрузку данных из сервиса ФНС \"Мои чеки онлайн\"."`
+        } `yaml:"lkdr,omitempty" doc:"Настройка загрузки данных из сервиса ФНС \"Мои чеки онлайн\"."`
+
+        Tinkoff *struct {
+                tinkoff.Config `yaml:",inline"`
+                Enabled        bool `yaml:"enabled,omitempty" doc:"Включает загрузку данных из Т-Банка."`
+        } `yaml:"tinkoff,omitempty" doc:"Настройка загрузки данных из Т-Банка"`
 
         Captcha *captcha.Config `yaml:"captcha,omitempty" doc:"Настройки для решения капчи."`
 }
@@ -275,12 +296,14 @@ func main() <span class="cov0" title="0">{
         }</span>
 
         <span class="cov0" title="0">log := logs.Get(cfg.Log)
+        defer log.Info("shutdown")
+
         clock := based.StandardClock
 
         var fireflyClient firefly.Invoker
-        if cfg := cfg.Firefly; cfg != nil </span><span class="cov0" title="0">{
+        if cfg := cfg.Firefly; pointer.Get(cfg).Enabled </span><span class="cov0" title="0">{
                 fireflyClient, err = firefly.NewDefaultClient(firefly.ClientParams{
-                        Config: cfg,
+                        Config: cfg.Config,
                 })
 
                 if err != nil </span><span class="cov0" title="0">{
@@ -298,11 +321,11 @@ func main() <span class="cov0" title="0">{
 
         <span class="cov0" title="0">jobs := new(jobs.Registry)
 
-        if cfg := cfg.LKDR; cfg != nil </span><span class="cov0" title="0">{
+        if cfg := cfg.LKDR; pointer.Get(cfg).Enabled </span><span class="cov0" title="0">{
                 job, err := lkdr.NewJob(ctx, lkdr.JobParams{
                         Clock:         clock,
                         Logger:        log,
-                        Config:        cfg,
+                        Config:        cfg.Config,
                         CaptchaSolver: captchaSolver,
                 })
 
@@ -313,11 +336,11 @@ func main() <span class="cov0" title="0">{
                 <span class="cov0" title="0">jobs.Register(job)</span>
         }
 
-        <span class="cov0" title="0">if cfg := cfg.Tinkoff; cfg != nil </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">if cfg := cfg.Tinkoff; pointer.Get(cfg).Enabled </span><span class="cov0" title="0">{
                 job, err := tinkoff.NewJob(ctx, tinkoff.JobParams{
                         Clock:   clock,
                         Logger:  log,
-                        Config:  cfg,
+                        Config:  cfg.Config,
                         Firefly: fireflyClient,
                 })
 
@@ -331,10 +354,10 @@ func main() <span class="cov0" title="0">{
 
         <span class="cov0" title="0">triggers := triggers.NewRegistry(log)
 
-        if cfg := cfg.Schedule; cfg != nil </span><span class="cov0" title="0">{
+        if cfg := cfg.Schedule; pointer.Get(cfg).Enabled </span><span class="cov0" title="0">{
                 trigger, err := schedule.NewTrigger(schedule.TriggerParams{
                         Clock:  clock,
-                        Config: cfg,
+                        Config: cfg.Config,
                 })
 
                 if err != nil </span><span class="cov0" title="0">{
@@ -344,7 +367,7 @@ func main() <span class="cov0" title="0">{
                 <span class="cov0" title="0">triggers.Register(trigger)</span>
         }
 
-        <span class="cov0" title="0">if cfg.Stdin </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">if cfg := cfg.Stdin; pointer.Get(cfg).Enabled </span><span class="cov0" title="0">{
                 trigger, err := stdin.NewTrigger(stdin.TriggerParams{
                         Clock: clock,
                 })
@@ -356,10 +379,10 @@ func main() <span class="cov0" title="0">{
                 <span class="cov0" title="0">triggers.Register(trigger)</span>
         }
 
-        <span class="cov0" title="0">if cfg := cfg.XMPP; cfg != nil </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">if cfg := cfg.XMPP; pointer.Get(cfg).Enabled </span><span class="cov0" title="0">{
                 trigger, err := xmpp.NewTrigger(xmpp.TriggerParams{
                         Clock:  clock,
-                        Config: *cfg,
+                        Config: cfg.Config,
                 })
 
                 if err != nil </span><span class="cov0" title="0">{
@@ -1044,7 +1067,7 @@ import (
 //go:generate ogen -clean -no-server -ct-alias application/vnd.api+json=application/json -target . -package firefly ./firefly-iii-2.0.9-v1-fix.yaml
 
 type ClientParams struct {
-        Config *Config `validate:"required"`
+        Config Config `validate:"required"`
 }
 
 func wrapClient(cfg *clientConfig) <span class="cov0" title="0">{
@@ -134408,6 +134431,11 @@ func (ctx Context) With(key string, value any) Context <span class="cov0" title=
         return ctx
 }</span>
 
+func (ctx Context) withLog(key string, value any) Context <span class="cov0" title="0">{
+        ctx.log = ctx.log.With(slog.Any(key, value))
+        return ctx
+}</span>
+
 func (ctx Context) WithAskFn(askFn AskFunc) Context <span class="cov0" title="0">{
         ctx.askFn = askFn
         return ctx
@@ -134477,14 +134505,12 @@ type Registry struct {
         jobs []exclusiveJob
 }
 
-type jobFilterFunc func(id string) bool
-
 func (r *Registry) Register(job Interface) <span class="cov0" title="0">{
         r.jobs = append(r.jobs, exclusiveJob{job: job})
 }</span>
 
 func (r *Registry) Run(ctx Context, now time.Time, userID string, jobIDs []string) []Result <span class="cov0" title="0">{
-        var filter jobFilterFunc
+        var filter func(id string) bool
         if len(jobIDs) == 0 || jobIDs[0] == "all" </span><span class="cov0" title="0">{
                 filter = func(_ string) bool </span><span class="cov0" title="0">{ return true }</span>
         } else<span class="cov0" title="0"> {
@@ -134508,15 +134534,13 @@ func (r *Registry) Run(ctx Context, now time.Time, userID string, jobIDs []strin
                         continue</span>
                 }
 
-                <span class="cov0" title="0">result := Result{JobID: jobID}
+                <span class="cov0" title="0">results = append(results, Result{JobID: jobID})
                 wg.Add(1)
-                go func() </span><span class="cov0" title="0">{
+                go func(idx int) </span><span class="cov0" title="0">{
                         defer wg.Done()
-                        err := job.Run(ctx, now, userID)
-                        _ = multierr.AppendInto(&amp;result.Error, err)
-                }</span>()
-
-                <span class="cov0" title="0">results = append(results, result)</span>
+                        err := job.Run(ctx.withLog("job", jobID), now, userID)
+                        _ = multierr.AppendInto(&amp;results[idx].Error, err)
+                }</span>(len(results) - 1)
         }
 
         <span class="cov0" title="0">wg.Wait()
@@ -134785,8 +134809,7 @@ func (l fiscalDataBatch) load(ctx jobs.Context, offset, limit int) (nextOffset *
                 return
         }</span>
 
-        <span class="cov0" title="0">count := 0
-        for _, pendingReceipt := range pendingReceipts </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">for _, pendingReceipt := range pendingReceipts </span><span class="cov0" title="0">{
                 if pendingReceipt.HasFiscalData </span><span class="cov0" title="0">{
                         continue</span>
                 }
@@ -134796,7 +134819,12 @@ func (l fiscalDataBatch) load(ctx jobs.Context, offset, limit int) (nextOffset *
 
                 out, err := l.client.FiscalData(ctx, &amp;lkdr.FiscalDataIn{Key: key})
                 if err != nil </span><span class="cov0" title="0">{
-                        msg := "failed to get data from api"
+                        if lkdr.IsDataNotFound(err) </span><span class="cov0" title="0">{
+                                ctx.Warn("fiscal data not found", logs.Error(err))
+                                continue</span>
+                        }
+
+                        <span class="cov0" title="0">msg := "failed to get data from api"
                         if strings.Contains(err.Error(), "Внутреняя ошибка. Попробуйте еще раз.") </span><span class="cov0" title="0">{
                                 ctx.Warn(msg, logs.Error(err))
                                 continue</span>
@@ -134819,8 +134847,7 @@ func (l fiscalDataBatch) load(ctx jobs.Context, offset, limit int) (nextOffset *
                         return
                 }</span>
 
-                <span class="cov0" title="0">ctx.Debug("updated entity in db")
-                count += 1</span>
+                <span class="cov0" title="0">ctx.Debug("updated entity in db")</span>
         }
 
         <span class="cov0" title="0">if len(pendingReceipts) == limit </span><span class="cov0" title="0">{
@@ -134835,6 +134862,7 @@ func (l fiscalDataBatch) load(ctx jobs.Context, offset, limit int) (nextOffset *
 
 import (
         "database/sql"
+        "strings"
 
         "github.com/AlekSi/pointer"
         "github.com/jfk9w-go/lkdr-api"
@@ -134842,6 +134870,7 @@ import (
         "github.com/jfk9w/hoarder/internal/database"
         "github.com/jfk9w/hoarder/internal/jobs"
         "github.com/jfk9w/hoarder/internal/jobs/lkdr/internal/entities"
+        "github.com/jfk9w/hoarder/internal/logs"
 )
 
 type Receipts struct {
@@ -134898,9 +134927,16 @@ func (l receiptsBatch) load(ctx jobs.Context, offset int, limit int) (nextOffset
         }
 
         out, err := l.client.Receipt(ctx, in)
-        if ctx.Error(&amp;errs, err, "failed to get data from api") </span><span class="cov0" title="0">{
-                return
-        }</span>
+        if err != nil </span><span class="cov0" title="0">{
+                msg := "failed to get data from api"
+                if strings.Contains(err.Error(), "Внутреняя ошибка. Попробуйте еще раз.") </span><span class="cov0" title="0">{
+                        ctx.Warn(msg, logs.Error(err))
+                        return
+                }</span>
+
+                <span class="cov0" title="0">_ = ctx.Error(&amp;errs, err, msg)
+                return</span>
+        }
 
         <span class="cov0" title="0">type Entities struct {
                 Brands   []entities.Brand   `json:"brands"`
@@ -134970,7 +135006,7 @@ import (
 const JobID = "lkdr"
 
 type JobParams struct {
-        Config        *Config      `validate:"required"`
+        Config        Config       `validate:"required"`
         Clock         based.Clock  `validate:"required"`
         Logger        *slog.Logger `validate:"required"`
         ClientFactory ClientFactory
@@ -137673,6 +137709,8 @@ import (
         "github.com/jfk9w-go/based"
         "github.com/jfk9w-go/tinkoff-api"
         "github.com/pkg/errors"
+        "github.com/tebeka/selenium"
+        "github.com/tebeka/selenium/chrome"
         "go.uber.org/multierr"
 
         "github.com/jfk9w/hoarder/internal/common"
@@ -137690,7 +137728,7 @@ const JobID = "tinkoff"
 type JobParams struct {
         Clock         based.Clock  `validate:"required"`
         Logger        *slog.Logger `validate:"required"`
-        Config        *Config      `validate:"required"`
+        Config        Config       `validate:"required"`
         ClientFactory ClientFactory
         Firefly       firefly.Invoker
 }
@@ -137724,19 +137762,30 @@ func NewJob(ctx context.Context, params JobParams) (*Job, error) <span class="co
                 return nil, err
         }</span>
 
+        <span class="cov0" title="0">authFlow := tinkoff.ApiAuthFlow
+        if cfg := params.Config.Selenium; cfg != nil &amp;&amp; cfg.Enabled </span><span class="cov0" title="0">{
+                caps := selenium.Capabilities{"browserName": cfg.Browser}
+                caps.AddChrome(chrome.Capabilities{Args: cfg.Args, Path: cfg.Binary})
+                authFlow = &amp;tinkoff.SeleniumAuthFlow{
+                        Capabilities: caps,
+                        URLPrefix:    cfg.URLPrefix,
+                }
+        }</span>
+
         <span class="cov0" title="0">storage := &amp;storage{db: db}
         users := make(map[string]map[string]pingingClient)
         for user, credentials := range params.Config.Users </span><span class="cov0" title="0">{
                 phones := make(map[string]pingingClient)
                 users[user] = phones
                 for _, credential := range credentials </span><span class="cov0" title="0">{
-                        client, err := tinkoff.NewClient(tinkoff.ClientParams{
+                        client, err := params.ClientFactory(tinkoff.ClientParams{
                                 Clock: params.Clock,
                                 Credential: tinkoff.Credential{
                                         Phone:    credential.Phone,
                                         Password: credential.Password,
                                 },
                                 SessionStorage: storage,
+                                AuthFlow:       authFlow,
                         })
 
                         if err != nil </span><span class="cov0" title="0">{
@@ -138066,7 +138115,7 @@ type Config struct {
 
 type TriggerParams struct {
         Clock  based.Clock `validate:"required"`
-        Config *Config     `validate:"required"`
+        Config Config      `validate:"required"`
 }
 
 type Trigger struct {
