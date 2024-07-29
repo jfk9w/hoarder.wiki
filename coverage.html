@@ -134825,7 +134825,7 @@ func (l fiscalDataBatch) load(ctx jobs.Context, offset, limit int) (nextOffset *
                         }
 
                         <span class="cov0" title="0">msg := "failed to get data from api"
-                        if strings.Contains(err.Error(), "Внутреняя ошибка. Попробуйте еще раз.") </span><span class="cov0" title="0">{
+                        if strings.Contains(err.Error(), "Внутреняя ошибка. Попробуйте еще раз") </span><span class="cov0" title="0">{
                                 ctx.Warn(msg, logs.Error(err))
                                 continue</span>
                         }
@@ -134929,7 +134929,7 @@ func (l receiptsBatch) load(ctx jobs.Context, offset int, limit int) (nextOffset
         out, err := l.client.Receipt(ctx, in)
         if err != nil </span><span class="cov0" title="0">{
                 msg := "failed to get data from api"
-                if strings.Contains(err.Error(), "Внутреняя ошибка. Попробуйте еще раз.") </span><span class="cov0" title="0">{
+                if strings.Contains(err.Error(), "Внутреняя ошибка. Попробуйте еще раз") </span><span class="cov0" title="0">{
                         ctx.Warn(msg, logs.Error(err))
                         return
                 }</span>
