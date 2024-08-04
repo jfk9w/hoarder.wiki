@@ -234,7 +234,7 @@ import (
 )
 
 type Config struct {
-        Schema string `yaml:"$schema,omitempty" default:"https://raw.githubusercontent.com/jfk9w/hoarder/master/config/schema.yaml"`
+        Schema string `yaml:"$schema,omitempty" default:"https://raw.githubusercontent.com/jfk9w/hoarder/master/config/schema.json"`
 
         Dump *struct {
                 Schema bool `yaml:"schema,omitempty" doc:"Вывод схемы конфигурации в YAML."`
@@ -285,7 +285,7 @@ func main() <span class="cov0" title="0">{
         }
 
         <span class="cov0" title="0">if pointer.Get(cfg.Dump).Schema </span><span class="cov0" title="0">{
-                dump(schema, confi.YAML)
+                dump(schema, confi.JSON)
                 return
         }</span>
 
