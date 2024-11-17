@@ -135334,7 +135334,7 @@ import (
         "context"
         "fmt"
 
-        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/jfk9w-go/tinkoff-api/v2"
 
         "github.com/jfk9w/hoarder/internal/jobs"
 )
@@ -135556,11 +135556,11 @@ type ClientOfferEssence struct {
         IsActive     bool   `json:"isActive"`
         BaseColor    string `json:"baseColor"`
         //MccCodes     []string `json:"mccCodes,omitempty"`
-        Logo         string `json:"logo"`
-        ExternalCode string `json:"externalCode"`
-        ExternalId   string `json:"externalId"`
-        Id           string `json:"id" gorm:"primaryKey"`
-        Percent      uint   `json:"percent"`
+        Logo         string  `json:"logo"`
+        ExternalCode string  `json:"externalCode"`
+        ExternalId   string  `json:"externalId"`
+        Id           string  `json:"id" gorm:"primaryKey"`
+        Percent      float64 `json:"percent"`
 }
 
 type ClientOfferAttributes struct {
@@ -135616,7 +135616,7 @@ import (
         "database/sql/driver"
         "time"
 
-        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/jfk9w-go/tinkoff-api/v2"
         "github.com/pkg/errors"
 )
 
@@ -136439,7 +136439,7 @@ type Session struct {
 		<pre class="file" id="file47" style="display: none">package loaders
 
 import (
-        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/jfk9w-go/tinkoff-api/v2"
 
         "github.com/jfk9w/hoarder/internal/database"
         "github.com/jfk9w/hoarder/internal/jobs"
@@ -136650,7 +136650,7 @@ func (l ClientOffers) Load(ctx jobs.Context, client Client, db database.DB) (ls 
 import (
         "time"
 
-        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/jfk9w-go/tinkoff-api/v2"
 
         "github.com/jfk9w/hoarder/internal/database"
         "github.com/jfk9w/hoarder/internal/jobs"
@@ -136801,7 +136801,7 @@ import (
         "time"
 
         "github.com/AlekSi/pointer"
-        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/jfk9w-go/tinkoff-api/v2"
 
         "github.com/jfk9w/hoarder/internal/database"
         "github.com/jfk9w/hoarder/internal/jobs"
@@ -136907,7 +136907,7 @@ func (l investOperationsBatch) load(ctx jobs.Context, cursor string, limit int) 
 import (
         "time"
 
-        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/jfk9w-go/tinkoff-api/v2"
 
         "github.com/jfk9w/hoarder/internal/database"
         "github.com/jfk9w/hoarder/internal/jobs"
@@ -137000,7 +137000,7 @@ import (
         "errors"
 
         "github.com/AlekSi/pointer"
-        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/jfk9w-go/tinkoff-api/v2"
 
         "github.com/jfk9w/hoarder/internal/database"
         "github.com/jfk9w/hoarder/internal/jobs"
@@ -137099,7 +137099,7 @@ func (l receiptsBatch) load(ctx jobs.Context, offset int, limit int) (nextOffset
 		<pre class="file" id="file55" style="display: none">package loaders
 
 import (
-        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/jfk9w-go/tinkoff-api/v2"
 
         "github.com/jfk9w/hoarder/internal/database"
         "github.com/jfk9w/hoarder/internal/jobs"
@@ -137812,7 +137812,7 @@ import (
         "time"
 
         "github.com/jfk9w-go/based"
-        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/jfk9w-go/tinkoff-api/v2"
         "github.com/pkg/errors"
         "go.uber.org/multierr"
 
@@ -138017,7 +138017,7 @@ import (
 
         "github.com/jfk9w/hoarder/internal/database"
 
-        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/jfk9w-go/tinkoff-api/v2"
 
         "github.com/pkg/errors"
         "gorm.io/gorm"
@@ -138065,7 +138065,7 @@ func (s *storage) UpdateSession(ctx context.Context, phone string, session *tink
 		<pre class="file" id="file64" style="display: none">package tinkoff
 
 import (
-        "github.com/jfk9w-go/tinkoff-api"
+        "github.com/jfk9w-go/tinkoff-api/v2"
 
         "github.com/jfk9w/hoarder/internal/jobs/tinkoff/internal/loaders"
 )
